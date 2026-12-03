@@ -13,7 +13,7 @@ function estimate(x){
 }
 async function body(r){const reader=r.body?.getReader();if(!reader)throw Error("Missing body");const chunks=[];let n=0;try{while(true){const {done,value}=await reader.read();if(done)break;n+=value.length;if(n>12000){await reader.cancel();throw Error("Request too large");}chunks.push(value);}}finally{reader.releaseLock()}const bytes=new Uint8Array(n);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.length}const x=JSON.parse(new TextDecoder().decode(bytes));if(!x||typeof x!=="object"||Array.isArray(x))throw Error("Invalid input");return x;}
 async function matches(a,b){if(typeof a!=="string"||typeof b!=="string"||b.length<32)return false;const h=async v=>new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)));const [x,y]=await Promise.all([h(a),h(b)]);return x.reduce((v,c,i)=>v|(c^y[i]),0)===0;}
-const visible=o=>({id:o.id,created:o.created,status:o.status,quote:o.quote,approved:o.approved??null,paymentMode:o.paymentMode??null,steps:o.steps});
+const visible=o=>({id:o.id,created:o.created,status:o.status,quote:o.quote,approved:o.approved??null,paymentMode:o.paymentMode??null,steps:o.steps,fulfilment:(o.fulfilment||[]).map(({stage,at})=>({stage,at}))});
 const steps=["Request received","Review availability and scope","Approve itemized quote","Verify customer payment","BuildRx application creation","Domain registration / connection","Cloudflare hosting and SSL","Owner verification and handover"];
 async function provider(env,path,opts={}){const res=await fetch("https://api.paystack.co"+path,{...opts,redirect:"error",headers:{Authorization:"Bearer "+env.PAYSTACK_SECRET_KEY,"Content-Type":"application/json"},signal:AbortSignal.timeout(15000)});const j=await res.json();if(!res.ok||j.status!==true)throw Error("Payment provider unavailable");return j.data;}
 export class HostRxOrders{
@@ -48,6 +48,13 @@ export class HostRxOrders{
   const result=await this.s.transaction(async tx=>{const current=await tx.get(key);if(current.status!=="requested")return false;current.approved={fees,total,currency:"NGN",notes:clean(x.notes,500)};current.status="approved";await tx.put(key,current);return true;});
   return result?reply({status:"approved"}):reply({error:"Already reviewed"},409);
  }
+ if(path==="/api/admin/fulfilment"){
+  if(o.status!=="paid"&&o.status!=="in_fulfilment")return reply({error:"Verified live payment required"},409);
+  const stage=clean(x.stage,40),evidence=clean(x.evidence,500),allowed=["app_creation","domain_setup","hosting_ssl","handover"];
+  if(!allowed.includes(stage)||!evidence)throw Error("Stage and operator evidence required");
+  const updated=await this.s.transaction(async tx=>{const c=await tx.get(key);if(!["paid","in_fulfilment"].includes(c.status))return false;const log=c.fulfilment||[];if(log.some(i=>i.stage===stage))return false;log.push({stage,evidence,at:new Date().toISOString()});c.fulfilment=log;c.status=stage==="handover"?"completed":"in_fulfilment";if(stage==="handover"&&!allowed.slice(0,3).every(s=>log.some(i=>i.stage===s)))return false;await tx.put(key,c);return true});
+  return updated?reply({status:"recorded"}):reply({error:"Invalid or duplicate stage; record preceding stages before handover"},409);
+ }
  if(path==="/api/admin/plan"){
   if(!env.SWARMLAB_ADMIN_TOKEN)return reply({error:"SwarmLab credential not configured"},503);
   const mission="Prepare a non-executing HostRx fulfilment plan for the following service selections. Do not purchase, deploy, register, charge, or claim any action occurred. Separate registration, quote review, payment verification, BuildRx creation, domain ownership, SSL and handover. Service selections: "+JSON.stringify({hosting:o.quote.hosting,build:o.quote.build,domainMode:o.quote.domainMode});
@@ -62,11 +69,12 @@ export class HostRxOrders{
   if(["paid","test_paid"].includes(o.status))return reply(visible(o));
   if(path==="/api/pay"){
    if(x.accept!==true)return reply({error:"Accept the approved quote first"},400);
+   if(o.status==="payment_pending"&&o.checkout&&o.paymentMode===mode)return reply({checkout:o.checkout,mode});
    const reserve=await this.s.transaction(async tx=>{const c=await tx.get(key);if(c.status!=="approved")return false;c.status="payment_pending";c.reference="hostrx-"+crypto.randomUUID();c.paymentMode=mode;await tx.put(key,c);return c;});
    if(!reserve)return reply({error:"Checkout already started; verify payment or contact support"},409);
    const p=await provider(env,"/transaction/initialize",{method:"POST",body:JSON.stringify({email:reserve.email,amount:reserve.approved.total*100,currency:"NGN",reference:reserve.reference,callback_url:"https://hostrx.online/#track"})});
    const u=new URL(p.authorization_url);if(u.protocol!=="https:"||u.hostname!=="checkout.paystack.com"||p.reference!==reserve.reference)throw Error("Invalid checkout response");
-   return reply({checkout:u.href,mode});
+   await this.s.transaction(async tx=>{const c=await tx.get(key);if(c.reference===reserve.reference){c.checkout=u.href;await tx.put(key,c)}});return reply({checkout:u.href,mode});
   }
   if(!o.reference||o.paymentMode!==mode)return reply({error:"No matching payment session"},409);
   const p=await provider(env,"/transaction/verify/"+encodeURIComponent(o.reference));
