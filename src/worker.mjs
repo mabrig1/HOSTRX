@@ -1,3 +1,4 @@
+import {plan as zeroCloudPlan} from "../public/zerocloud/core.mjs";
 const reply=(data,status=200)=>Response.json(data,{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer"}});
 const prices={none:0,starter:15000,business:35000,custom:0};
 const setup={none:0,website:25000,store:50000,app:0};
@@ -85,4 +86,4 @@ export class HostRxOrders{
  return reply({error:"Not found"},404);
  }catch(e){return reply({error:"Request could not be completed. Check inputs or contact support."},400)}}
 }
-export default {async fetch(r,env){const url=new URL(r.url);if(!url.pathname.startsWith("/api/"))return env.ASSETS.fetch(r);if(r.method==="POST"&&r.headers.get("Origin")&&r.headers.get("Origin")!==url.origin)return reply({error:"Cross-origin request blocked"},403);return env.ORDERS.get(env.ORDERS.idFromName("hostrx-v1")).fetch(r)}};
+export default {async fetch(r,env){const url=new URL(r.url);if(!url.pathname.startsWith("/api/"))return env.ASSETS.fetch(r);if(r.method==="POST"&&r.headers.get("Origin")&&r.headers.get("Origin")!==url.origin)return reply({error:"Cross-origin request blocked"},403);if(url.pathname==="/api/zerocloud/plan"){if(r.method!=="POST")return reply({error:"Method not allowed"},405);try{const x=await body(r);return reply(zeroCloudPlan(x.job,x.evidence));}catch{return reply({error:"Invalid ZeroCloud planning input"},400);}}return env.ORDERS.get(env.ORDERS.idFromName("hostrx-v1")).fetch(r)}};
