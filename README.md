@@ -1,6 +1,6 @@
 # HostRx v2 — MABRIG Agentic Cloud
 
-Cloudflare Worker + static holographic portal + SQLite-backed Durable Object. Customer request registration (not email-verified account login), domain purchase enquiries, hosting, website/app setup, itemized NGN estimate, private tracking key, admin approval, gated Paystack checkout and server-side verification, operator milestone tracking, and SwarmLab planning. No actual registrar or deployment automation yet. No automatic charges or infrastructure upgrades.
+Cloudflare Worker + static customer homepage (online shops for local traders) + SQLite-backed Durable Object. Customer request registration (not email-verified account login), domain purchase enquiries, hosting, website/app setup, itemized NGN estimate, private tracking key, admin approval, gated Paystack checkout and server-side verification, operator milestone tracking, and SwarmLab planning. No actual registrar or deployment automation yet. No automatic charges or infrastructure upgrades.
 
 ## Deployment
 Use the existing Worker named hostrx, repo mabrig1/HOSTRX, main, root /, no build command, deploy npx wrangler deploy. wrangler.jsonc binds ASSETS and ORDERS, declares SQLite migration and the existing custom domains. Do not create duplicate routes. Check the deployment logs, zone activation and TLS; test /api/health. SQLite Durable Objects are supported on Workers Free within quotas; confirm the account is on Free and monitor limits. No new paid plan is required by this code.
@@ -20,3 +20,6 @@ BuildRx default branch claude/app-creator-setup-baebnz now has HostRx links in n
 4. Confirm payments disabled by default. In Paystack test mode, verify test_paid and reject fulfilment.
 5. Configure SwarmLab token; review plan output. Test live fulfilment only with an authorized real order; evidence required per stage. 
 6. Confirm responsive site and both domain routes. No live deployment/test result is claimed by the repository update.
+
+## Homepage
+`public/index.html`, `public/home.css` and `public/app.mjs` are the customer site, written in plain words for traders. `public/style.css` now serves the operator console (`/admin.html`) only, and the homepage no longer links to it. The phone in the hero is a sample shop: its goods and prices are made up and it sends nothing. The WhatsApp number a customer enters is saved at the top of the order's `details`. Prices shown on the page must match `prices` and `setup` in `src/worker.mjs`. The Rubik font is self-hosted under the SIL Open Font License (`public/fonts/OFL.txt`).

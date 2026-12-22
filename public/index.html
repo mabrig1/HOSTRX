@@ -1,1 +1,143 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HostRx | MABRIG Agentic Cloud</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.mjs"></script></head><body><header><a class="logo" href="/">Host<span>Rx</span></a><nav><a href="#services">Services</a><a href="#request">Buy domain</a><a href="#request">Request hosting</a><a href="#track">Track order</a><a href="https://www.buildrx.online/">BuildRx ↗</a></nav></header><main><section class="hero"><div><p class="eyebrow">MABRIG TECHNOLOGIES / AGENTIC CLOUD</p><h1>Your idea.<br>Your domain.<br><em>Your universe.</em></h1><p>Build, register and launch from one coordinated cloud service. Request a quote first; approve the price before payment.</p><div class="actions"><a class="button" href="#request">Launch a project</a><a class="outline" href="#track">Track request</a></div></div><div class="holo"><div class="orbit"><span></span><span></span><span></span><strong>Rx</strong></div><div class="node"><small>ORCHESTRATION</small><h2>SwarmLab</h2><p>Planning • Review • Handover</p><p id="health" role="status">Checking service readiness…</p></div></div></section><section id="services"><p class="eyebrow">01 / SERVICE MODULES</p><h2>One launch pipeline</h2><div class="grid"><article><small>DOMAIN AGENT</small><h3>Buy a domain</h3><p>Request a registration quote or connect your existing domain. Availability and price require registrar confirmation.</p><button data-service="domain">Buy domain — request quote</button></article><article><small>CLOUD AGENT</small><h3>Request hosting</h3><p>Starter ₦15,000/year. Business ₦35,000/year. Custom applications by quotation.</p><button data-service="hosting">Request hosting</button></article><article><small>BUILD AGENT</small><h3>Website & app setup</h3><p>Indicative one-time website setup ₦25,000; store ₦50,000; custom app quoted separately.</p><button data-service="build">Request web setup</button></article></div></section><section id="request" class="split"><div><p class="eyebrow">02 / CUSTOMER INTAKE</p><h2>Configure your launch</h2><form id="order"><label>Name<input name="name" required maxlength="100" autocomplete="name"></label><label>Email<input name="email" type="email" required maxlength="254" autocomplete="email"></label><label>Domain service<select name="domainMode"><option value="none">No domain required</option><option value="buy">Buy a new domain</option><option value="existing">Connect existing domain</option></select></label><label>Desired domain<input name="domain" placeholder="yourbusiness.com" maxlength="253"></label><label>Annual hosting<select name="hosting"><option value="none">None</option><option value="starter">Starter — ₦15,000</option><option value="business">Business — ₦35,000</option><option value="custom">Custom — quote</option></select></label><label>One-time setup<select name="build"><option value="none">None</option><option value="website">Website — ₦25,000</option><option value="store">Store — ₦50,000</option><option value="app">Custom app — quote</option></select></label><label>Project requirements<textarea name="details" required maxlength="1500" placeholder="Describe your business and what you need. Do not include passwords or payment details."></textarea></label><label class="check"><input name="consent" type="checkbox" required> I agree to HostRx storing these details to prepare and fulfil my request. This is not a purchase or payment.</label><div class="actions"><button type="button" id="estimate">Calculate estimate</button><button type="submit">Register service request</button></div><p id="orderStatus" role="status"></p></form></div><aside><small>LIVE QUOTATION</small><h2>Fee breakdown</h2><div id="quote">Select services and calculate an estimate.</div><p>Domain fees, custom development and final taxes or applicable fees require review. No payment before approval.</p><h3>Workflow</h3><ol><li>Register request</li><li>Review scope and availability</li><li>Approve itemized quote</li><li>Verify payment</li><li>Create with BuildRx</li><li>Domain and SSL setup</li><li>Hosting and handover</li></ol></aside></section><section id="track"><p class="eyebrow">03 / MISSION CONTROL</p><h2>Track your request</h2><p>Save your private tracking credentials. They grant access to this request; do not share them.</p><form id="tracking"><label>Request ID<input name="id" required autocomplete="off"></label><label>Tracking key<input name="token" required autocomplete="off" type="password"></label><button>Check status</button></form><div id="trackingResult" role="status"></div><div id="payment" hidden><label class="check"><input id="accept" type="checkbox"> I accept the approved quotation.</label><button id="pay">Open Paystack checkout</button><button id="verify" class="outline">Verify payment</button></div></section><section><p class="eyebrow">04 / ECOSYSTEM</p><div class="grid"><article><h3>BuildRx</h3><p>Application creation workspace.</p><a href="https://www.buildrx.online/">Open BuildRx ↗</a></article><article><h3>SwarmLab</h3><p>Agentic planning and engineering review. Live gateway requires administrator configuration.</p><a href="https://swarmlab.mabrigkorie.org/">Open SwarmLab ↗</a></article><article><h3>Cloudflare</h3><p>Managed deployment and custom domains after approval. No automatic paid provisioning.</p><a href="/admin.html">Operator console ↗</a></article></div></section></main><footer><a href="https://www.mabrigkorie.org/">Powered by MABRIG Technologies</a> · <a href="mailto:mabrig@mabrigkorie.org">Support / privacy requests</a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HostRx | Online shops for local traders</title>
+<meta name="description" content="We put your shop online and your orders come on WhatsApp. Shop set-up ₦50,000, then ₦35,000 a year. A service of MABRIG Technologies, Nsukka.">
+<meta property="og:title" content="HostRx: your shop online, orders on WhatsApp">
+<meta property="og:description" content="We take the photos, enter the prices and set up your online shop. You sell.">
+<meta property="og:url" content="https://hostrx.online/">
+<meta name="theme-color" content="#ffcb2e">
+<link rel="preload" href="/fonts/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/home.css">
+<script type="module" src="/app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="band">
+  <a class="logo" href="/">HostRx</a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a><a href="#price">Prices</a><a href="#questions">Questions</a><a href="#track">Track request</a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero band">
+  <div class="pitch">
+    <h1>We put your shop online. Orders come on WhatsApp.</h1>
+    <p class="lead">We take the photos, enter your prices and set everything up. You keep selling.</p>
+    <div class="actions">
+      <a class="btn wa" href="https://wa.me/2347065342818?text=Hello%20HostRx%2C%20I%20want%20an%20online%20shop.%20I%20sell%3A%20">Chat on WhatsApp</a>
+      <a class="btn line" href="#request">Request a shop</a>
+    </div>
+    <p class="from"><strong>₦50,000</strong> to set up, then <strong>₦35,000</strong> a year.</p>
+  </div>
+  <div class="stall">
+    <svg class="awning" viewBox="0 0 560 150" preserveAspectRatio="none" aria-hidden="true">
+      <g id="stripes"><path fill="#d5321b" d="M40 0H100L80 112a40 30 0 0 1-80 0Z"/><path fill="#fff" d="M100 0h60v112a40 30 0 0 1-80 0Z"/><path fill="#d5321b" d="M160 0h60l20 112a40 30 0 0 1-80 0Z"/><path fill="#fff" d="M220 0h60l40 112a40 30 0 0 1-80 0Z"/><path fill="#d5321b" d="M280 0h60l60 112a40 30 0 0 1-80 0Z"/><path fill="#fff" d="M340 0h90l50 112a40 30 0 0 1-80 0Z"/><path fill="#d5321b" d="M430 0h90l40 112a40 30 0 0 1-80 0Z"/></g>
+      <path d="M40 0h480l8 22H32Z" fill="#241210" opacity=".18"/>
+    </svg>
+    <div class="phone" role="group" aria-label="Sample shop you can try">
+      <div class="bar"><b>Mama Ada Provisions</b><span>Sample shop. Tap to try it.</span></div>
+      <ul id="goods"></ul>
+      <div class="basket"><span id="demoTotal" role="status">Your basket is empty</span><button type="button" id="demoSend" disabled>Send order</button></div>
+      <div class="chat" id="demoChat" hidden><p class="bubble" id="demoMsg"></p><button type="button" id="demoBack">Back to shop</button></div>
+    </div>
+    <div class="counter" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><h3>We visit your shop</h3><p>We photograph your goods and write down your sizes and prices.</p></li>
+    <li><h3>We set it up</h3><p>You check every photo and price before anyone else sees the shop.</p></li>
+    <li><h3>We train you</h3><p>You learn to change prices and stock from your phone.</p></li>
+    <li><h3>You get orders</h3><p>Customers pick what they want and send the full order to your WhatsApp.</p></li>
+  </ol>
+</section>
+
+<section class="band red" id="price">
+  <h2>Clear prices</h2>
+  <div class="plans">
+    <article class="main">
+      <h3>Online shop</h3>
+      <p class="sum">₦50,000 <span>once, for set-up</span></p>
+      <p class="sum">₦35,000 <span>every year</span></p>
+      <ul><li>Photos and product list</li><li>Orders sent to your WhatsApp</li><li>A page where you change prices and stock</li><li>Training, hosting and support</li></ul>
+      <button class="btn" type="button" data-build="store" data-hosting="business">Request a shop</button>
+    </article>
+    <article>
+      <h3>Simple website</h3>
+      <p class="sum">₦25,000 <span>once, for set-up</span></p>
+      <p class="sum">₦15,000 <span>every year</span></p>
+      <p>For a business that needs a page with its services, address and phone number, but no shop.</p>
+      <button class="btn line" type="button" data-build="website" data-hosting="starter">Request a website</button>
+    </article>
+    <article>
+      <h3>Something bigger</h3>
+      <p>For a large catalogue, several branches or special features. Tell us what you need and we will give you a price.</p>
+      <button class="btn line" type="button" data-build="app" data-hosting="custom">Ask for a price</button>
+    </article>
+  </div>
+  <p class="note">Your own web address, such as yourshop.com, costs extra. We tell you the full price first, and you pay nothing until you agree to it.</p>
+</section>
+
+<section class="band" id="questions">
+  <h2>Questions traders ask</h2>
+  <div class="faq">
+    <details open><summary>Do I need a computer?</summary><p>No. You can manage your shop from your phone.</p></details>
+    <details><summary>How will customers pay me?</summary><p>They pay you directly by transfer, POS or cash. Card payment inside the shop is not available yet.</p></details>
+    <details><summary>Will you come to my shop?</summary><p>Yes, in Nsukka. If you are in another town, message us first and we will tell you what we can do.</p></details>
+    <details><summary>What do I pay after the first year?</summary><p>₦35,000 a year for an online shop, or ₦15,000 for a simple website. If you have your own web address, its yearly renewal is added.</p></details>
+    <details><summary>Who runs HostRx?</summary><p>HostRx is a service of <a href="https://www.mabrigkorie.org/">MABRIG Technologies</a> in Nsukka, Enugu State.</p></details>
+  </div>
+</section>
+
+<section class="band pale" id="request">
+  <h2>Request your shop</h2>
+  <p class="intro">Fill this in and we will reply with a full price. This is not a payment. If you have no email address, <a href="https://wa.me/2347065342818?text=Hello%20HostRx%2C%20I%20want%20an%20online%20shop.%20I%20sell%3A%20">message us on WhatsApp</a>.</p>
+  <div class="split">
+    <form id="order">
+      <div class="two">
+        <label>Your name<input id="f-name" name="name" required maxlength="100" autocomplete="name"></label>
+        <label>WhatsApp number<input id="f-phone" name="phone" type="tel" required maxlength="25" autocomplete="tel" placeholder="0803 000 0000"></label>
+      </div>
+      <label>Email<input id="f-email" name="email" type="email" required maxlength="254" autocomplete="email"></label>
+      <label>What do you sell, and where is your shop?<textarea id="f-details" name="details" required maxlength="1400" placeholder="Example: frozen chicken and fish, Ogige Market"></textarea></label>
+      <div class="two">
+        <label>What do you want?<select id="f-build" name="build"><option value="store">Online shop, ₦50,000</option><option value="website">Simple website, ₦25,000</option><option value="app">Something bigger, ask for a price</option><option value="none">No set-up, hosting only</option></select></label>
+        <label>Yearly hosting and support<select id="f-hosting" name="hosting"><option value="business">Shop, ₦35,000 a year</option><option value="starter">Simple website, ₦15,000 a year</option><option value="custom">Bigger project, ask for a price</option><option value="none">None</option></select></label>
+      </div>
+      <label>Web address<select id="f-mode" name="domainMode"><option value="none">I do not need one yet</option><option value="buy">Get me a new one</option><option value="existing">I already have one</option></select></label>
+      <label id="domainRow" hidden>Which web address?<input id="f-domain" name="domain" placeholder="yourshop.com" maxlength="253" autocapitalize="none" spellcheck="false"></label>
+      <label class="check"><input id="f-consent" name="consent" type="checkbox" required><span>HostRx may keep these details to prepare my request.</span></label>
+      <button class="btn" type="submit">Send request</button>
+      <p id="orderStatus" class="status" role="status"></p>
+    </form>
+    <aside aria-label="Your price"><h3>Your price so far</h3><div id="quote" aria-live="polite"><p>Choose what you want to see the price.</p></div></aside>
+  </div>
+</section>
+
+<section class="band" id="track">
+  <h2>Track your request</h2>
+  <p class="intro">Use the request number and private key you got after sending your request. Do not share the key.</p>
+  <form id="tracking" class="tracker">
+    <label>Request number<input id="t-id" name="id" required autocomplete="off"></label>
+    <label>Private key<input id="t-token" name="token" required autocomplete="off" type="password"></label>
+    <button class="btn">Check request</button>
+  </form>
+  <button class="btn line" type="button" id="copyKeys" hidden>Copy number and key</button>
+  <div id="trackingResult" class="status" role="status"></div>
+  <div id="payment" hidden>
+    <label class="check"><input id="accept" type="checkbox"><span>I agree to the price above.</span></label>
+    <div class="actions"><button class="btn" id="pay" type="button">Pay with Paystack</button><button class="btn line" id="verify" type="button">I have paid, check now</button></div>
+  </div>
+</section>
+</main>
+<footer class="band">
+  <p><b>HostRx</b>, a service of <a href="https://www.mabrigkorie.org/">MABRIG Technologies</a>, Nsukka, Enugu State</p>
+  <p><a href="https://wa.me/2347065342818">WhatsApp 0706 534 2818</a> <a href="mailto:mabrig@mabrigkorie.org">Email and privacy requests</a></p>
+</footer>
+</body>
+</html>
