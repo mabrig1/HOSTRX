@@ -50,6 +50,17 @@ $("demoBack").onclick = () => {
 };
 count[0] = 1; buttons[0].textContent = 1; buttons[0].hidden = false; showBasket();
 
+/* Sample lesson */
+const lessonNotes = [
+  "This answers the question, but the chat may end there. The customer still does not know if you have it or how to get it.",
+  "Good choice. It greets, gives the price, says it is available and asks one easy question that moves the order forward."
+];
+const replies = document.querySelectorAll("[data-reply]");
+replies.forEach(b => b.onclick = () => {
+  replies.forEach(x => x.setAttribute("aria-pressed", x === b));
+  $("lessonNote").textContent = lessonNotes[b.dataset.reply];
+});
+
 /* Price and request form */
 const form = $("order"), track = $("tracking");
 const itemNames = { "Annual hosting": "Yearly hosting and support", "One-time website / app setup": "Set-up, paid once", "Domain registration": "Web address", hosting: "Yearly hosting and support", setup: "Set-up, paid once", domain: "Web address" };
