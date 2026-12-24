@@ -1,15 +1,17 @@
 const reply=(data,status=200)=>Response.json(data,{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer"}});
 const prices={none:0,starter:15000,business:35000,custom:0};
-const setup={none:0,website:25000,store:50000,app:0};
+// A shop costs 150,000 NGN for the first year: set-up, hosting and its web address.
+const setup={none:0,website:25000,store:115000,app:0};
 const domainValid=d=>d.length<=253&&/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i.test(d);
 const clean=(x,n)=>typeof x==="string"?x.trim().slice(0,n):"";
 function estimate(x){
  const hosting=x.hosting,build=x.build,domainMode=x.domainMode;
  if(!Object.hasOwn(prices,hosting)||!Object.hasOwn(setup,build)||!["none","existing","buy"].includes(domainMode))throw Error("Invalid service");
+ if(build==="store"&&hosting!=="business")throw Error("An online shop comes with shop hosting");
  const domain=clean(x.domain,253).toLowerCase();
  if(domainMode!=="none"&&!domainValid(domain))throw Error("Enter a valid domain");
  if(hosting==="none"&&build==="none"&&domainMode==="none")throw Error("Select at least one service");
- return {hosting,build,domainMode,domain:domainMode==="none"?"":domain,lines:[{item:"Annual hosting",ngn:hosting==="custom"?null:prices[hosting]},{item:"One-time website / app setup",ngn:build==="app"?null:setup[build]},{item:"Domain registration",ngn:domainMode==="buy"?null:0}],knownSubtotal:prices[hosting]+setup[build],currency:"NGN",binding:false};
+ return {hosting,build,domainMode,domain:domainMode==="none"?"":domain,lines:[{item:"Annual hosting",ngn:hosting==="custom"?null:prices[hosting]},{item:"One-time website / app setup",ngn:build==="app"?null:setup[build]},build==="store"?{item:"Domain registration",ngn:0,included:true}:{item:"Domain registration",ngn:domainMode==="buy"?null:0}],knownSubtotal:prices[hosting]+setup[build],currency:"NGN",binding:false};
 }
 async function body(r){const reader=r.body?.getReader();if(!reader)throw Error("Missing body");const chunks=[];let n=0;try{while(true){const {done,value}=await reader.read();if(done)break;n+=value.length;if(n>12000){await reader.cancel();throw Error("Request too large");}chunks.push(value);}}finally{reader.releaseLock()}const bytes=new Uint8Array(n);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.length}const x=JSON.parse(new TextDecoder().decode(bytes));if(!x||typeof x!=="object"||Array.isArray(x))throw Error("Invalid input");return x;}
 async function matches(a,b){if(typeof a!=="string"||typeof b!=="string"||b.length<32)return false;const h=async v=>new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)));const [x,y]=await Promise.all([h(a),h(b)]);return x.reduce((v,c,i)=>v|(c^y[i]),0)===0;}
@@ -17,18 +19,20 @@ const visible=o=>({id:o.id,created:o.created,status:o.status,quote:o.quote,appro
 const steps=["Request received","Review availability and scope","Approve itemized quote","Verify customer payment","BuildRx application creation","Domain registration / connection","Cloudflare hosting and SSL","Owner verification and handover"];
 async function provider(env,path,opts={}){const res=await fetch("https://api.paystack.co"+path,{...opts,redirect:"manual",headers:{Authorization:"Bearer "+env.PAYSTACK_SECRET_KEY,"Content-Type":"application/json"},signal:AbortSignal.timeout(15000)});const j=await res.json();if(!res.ok||j.status!==true)throw Error("Payment provider unavailable");return j.data;}
 const referralFormat=/^DDEI-[0-9A-F]{8}$/;
-// Run inside the transaction that marks a live order paid. Commission covers set-up and first-year
-// hosting, not the web address. The alarm below reports it, and retries until DDEI accepts it.
+// Commission is on the full price of a shop, which includes its web address. On anything else, a web
+// address is a cost we pass on and earns nothing.
+const commissionable=o=>o.approved.fees.reduce((s,f)=>f.item==="domain"&&o.quote.build!=="store"?s:s+f.ngn,0);
+// Run inside the transaction that marks a live order paid. The alarm below reports it, and retries
+// until DDEI accepts it.
 async function queueCommission(tx,o){
  if(!o.referralCode)return;
- if(o.approved.fees.every(f=>f.item==="domain"||f.ngn===0)){o.commission="nothing-due";return;}
+ if(!commissionable(o)){o.commission="nothing-due";return;}
  o.commission="waiting";await tx.put("commission:"+o.id,true);await tx.setAlarm(Date.now());
 }
 async function reportSale(env,o){
- const amountNGN=o.approved.fees.reduce((s,f)=>f.item==="domain"?s:s+f.ngn,0);
  const hash=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(o.email.trim().toLowerCase())));
  // The email is hashed: DDEI only needs to check that affiliates are not buying from themselves.
- const sale={referralCode:o.referralCode,reference:"hostrx-"+o.id,product:"HostRx "+({store:"online shop",website:"website",app:"custom project"}[o.quote.build]||"hosting"),amountNGN,soldAt:o.paidAt,buyerEmailHash:[...hash].map(b=>b.toString(16).padStart(2,"0")).join("")};
+ const sale={referralCode:o.referralCode,reference:"hostrx-"+o.id,product:"HostRx "+({store:"online shop",website:"website",app:"custom project"}[o.quote.build]||"hosting"),amountNGN:commissionable(o),soldAt:o.paidAt,buyerEmailHash:[...hash].map(b=>b.toString(16).padStart(2,"0")).join("")};
  const res=await fetch((env.DDEI_API_URL||"https://api.ddei.online")+"/api/affiliates/hostrx-sales",{method:"POST",redirect:"manual",headers:{Authorization:"Bearer "+env.HOSTRX_SALES_SECRET,"Content-Type":"application/json"},body:JSON.stringify(sale),signal:AbortSignal.timeout(15000)});
  if(res.status===400)return "refused";
  if(!res.ok)throw Error("DDEI answered "+res.status);

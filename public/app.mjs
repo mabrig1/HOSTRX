@@ -91,9 +91,9 @@ const itemNames = { "Annual hosting": "Yearly hosting and support", "One-time we
 function lines(target, items, total, label, note) {
   target.replaceChildren();
   for (const f of items) {
-    if (f.ngn === 0) continue;
+    if (f.ngn === 0 && !f.included) continue;
     const row = el("div", null, "line-item");
-    row.append(el("span", itemNames[f.item] || f.item), el("strong", f.ngn === null ? "We will tell you" : naira(f.ngn)));
+    row.append(el("span", itemNames[f.item] || f.item), el("strong", f.included ? "Included" : f.ngn === null ? "We will tell you" : naira(f.ngn)));
     target.append(row);
   }
   target.append(el("p", label + ": " + naira(total), "total"));
@@ -108,6 +108,7 @@ let turn = 0;
 async function refreshPrice() {
   const mine = ++turn, v = choices();
   $("domainRow").hidden = v.domainMode === "none";
+  $("hostingRow").hidden = v.build === "store";
   form.elements.domain.required = v.domainMode !== "none";
   try {
     const q = await api("quote", { hosting: v.hosting, build: v.build, domainMode: v.domainMode, domain: "example.com" });
