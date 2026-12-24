@@ -15,22 +15,53 @@ async function body(r){const reader=r.body?.getReader();if(!reader)throw Error("
 async function matches(a,b){if(typeof a!=="string"||typeof b!=="string"||b.length<32)return false;const h=async v=>new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)));const [x,y]=await Promise.all([h(a),h(b)]);return x.reduce((v,c,i)=>v|(c^y[i]),0)===0;}
 const visible=o=>({id:o.id,created:o.created,status:o.status,quote:o.quote,approved:o.approved??null,paymentMode:o.paymentMode??null,steps:o.steps,fulfilment:(o.fulfilment||[]).map(({stage,at})=>({stage,at}))});
 const steps=["Request received","Review availability and scope","Approve itemized quote","Verify customer payment","BuildRx application creation","Domain registration / connection","Cloudflare hosting and SSL","Owner verification and handover"];
-async function provider(env,path,opts={}){const res=await fetch("https://api.paystack.co"+path,{...opts,redirect:"error",headers:{Authorization:"Bearer "+env.PAYSTACK_SECRET_KEY,"Content-Type":"application/json"},signal:AbortSignal.timeout(15000)});const j=await res.json();if(!res.ok||j.status!==true)throw Error("Payment provider unavailable");return j.data;}
+async function provider(env,path,opts={}){const res=await fetch("https://api.paystack.co"+path,{...opts,redirect:"manual",headers:{Authorization:"Bearer "+env.PAYSTACK_SECRET_KEY,"Content-Type":"application/json"},signal:AbortSignal.timeout(15000)});const j=await res.json();if(!res.ok||j.status!==true)throw Error("Payment provider unavailable");return j.data;}
+const referralFormat=/^DDEI-[0-9A-F]{8}$/;
+// Run inside the transaction that marks a live order paid. Commission covers set-up and first-year
+// hosting, not the web address. The alarm below reports it, and retries until DDEI accepts it.
+async function queueCommission(tx,o){
+ if(!o.referralCode)return;
+ if(o.approved.fees.every(f=>f.item==="domain"||f.ngn===0)){o.commission="nothing-due";return;}
+ o.commission="waiting";await tx.put("commission:"+o.id,true);await tx.setAlarm(Date.now());
+}
+async function reportSale(env,o){
+ const amountNGN=o.approved.fees.reduce((s,f)=>f.item==="domain"?s:s+f.ngn,0);
+ const hash=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(o.email.trim().toLowerCase())));
+ // The email is hashed: DDEI only needs to check that affiliates are not buying from themselves.
+ const sale={referralCode:o.referralCode,reference:"hostrx-"+o.id,product:"HostRx "+({store:"online shop",website:"website",app:"custom project"}[o.quote.build]||"hosting"),amountNGN,soldAt:o.paidAt,buyerEmailHash:[...hash].map(b=>b.toString(16).padStart(2,"0")).join("")};
+ const res=await fetch((env.DDEI_API_URL||"https://api.ddei.online")+"/api/affiliates/hostrx-sales",{method:"POST",redirect:"manual",headers:{Authorization:"Bearer "+env.HOSTRX_SALES_SECRET,"Content-Type":"application/json"},body:JSON.stringify(sale),signal:AbortSignal.timeout(15000)});
+ if(res.status===400)return "refused";
+ if(!res.ok)throw Error("DDEI answered "+res.status);
+ return (await res.json()).result;
+}
 export class HostRxOrders{
  constructor(ctx,env){this.s=ctx.storage;this.env=env;}
+ async alarm(){
+  const waiting=await this.s.list({prefix:"commission:",limit:20});let failed=0;
+  for(const key of waiting.keys()){
+   const orderKey="order:"+key.slice(11);
+   try{
+    if(!this.env.HOSTRX_SALES_SECRET)throw Error("HOSTRX_SALES_SECRET is not set");
+    const result=await reportSale(this.env,await this.s.get(orderKey));
+    await this.s.transaction(async tx=>{const o=await tx.get(orderKey);o.commission=result;await tx.put(orderKey,o);await tx.delete(key)});
+   }catch(e){failed++;console.error("Commission not reported, will retry in an hour:",e.message)}
+  }
+  if(failed)await this.s.setAlarm(Date.now()+3600000);else if(waiting.size===20)await this.s.setAlarm(Date.now());
+ }
  async fetch(r){try{
  const path=new URL(r.url).pathname, env=this.env;
- if(path==="/api/health")return reply({service:"hostrx",storage:"worker-durable-object",payments:env.ENABLE_PAYMENTS==="true"&&!!env.PAYSTACK_SECRET_KEY,swarm:!!env.SWARMLAB_ADMIN_TOKEN,provisioning:"manual"});
+ if(path==="/api/health")return reply({service:"hostrx",storage:"worker-durable-object",payments:env.ENABLE_PAYMENTS==="true"&&!!env.PAYSTACK_SECRET_KEY,swarm:!!env.SWARMLAB_ADMIN_TOKEN,affiliates:!!env.HOSTRX_SALES_SECRET,provisioning:"manual"});
  if(r.method!=="POST")return reply({error:"Method not allowed"},405);
  const x=await body(r);
  if(path==="/api/quote")return reply(estimate(x));
  const admin=await matches(r.headers.get("Authorization"),env.HOSTRX_ADMIN_TOKEN?"Bearer "+env.HOSTRX_ADMIN_TOKEN:null);
  if(path.startsWith("/api/admin/")&&!admin)return reply({error:"Unauthorized"},401);
  if(path==="/api/orders"){
-  const quote=estimate(x),name=clean(x.name,100),email=clean(x.email,254),details=clean(x.details,1500);
+  const quote=estimate(x),name=clean(x.name,100),email=clean(x.email,254),details=clean(x.details,1500),referralCode=clean(x.referralCode,40).toUpperCase();
   if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!details||x.consent!==true)throw Error("Name, email, requirements and consent required");
+  if(referralCode&&!referralFormat.test(referralCode))return reply({error:"Check the referral code. It should look like DDEI-1A2B3C4D."},400);
   const id=crypto.randomUUID(),token=crypto.randomUUID()+crypto.randomUUID(),day=new Date().toISOString().slice(0,10);
-  const o={id,token,created:new Date().toISOString(),name,email,details,quote,status:"requested",steps};
+  const o={id,token,created:new Date().toISOString(),name,email,details,quote,status:"requested",steps,...(referralCode&&{referralCode})};
   const accepted=await this.s.transaction(async tx=>{const daily=await tx.get("daily")||{};const count=daily.day===day?daily.count:0;if(count>=50)return false;await tx.put("daily",{day,count:count+1});await tx.put("order:"+id,o);return true});
   if(!accepted)return reply({error:"Daily request capacity reached; contact support"},429);
   return reply({...visible(o),token},201);
@@ -48,6 +79,13 @@ export class HostRxOrders{
   const result=await this.s.transaction(async tx=>{const current=await tx.get(key);if(current.status!=="requested")return false;current.approved={fees,total,currency:"NGN",notes:clean(x.notes,500)};current.status="approved";await tx.put(key,current);return true;});
   return result?reply({status:"approved"}):reply({error:"Already reviewed"},409);
  }
+ if(path==="/api/admin/transfer"){
+  const bankReference=clean(x.bankReference,160);if(!bankReference)return reply({error:"Enter the bank transfer reference"},400);
+  if(o.status!=="approved")return reply({error:o.status==="payment_pending"?"Paystack checkout already started; verify that payment instead":"Approve the quotation first, and record each payment once"},409);
+  if(x.amount!==o.approved.total)return reply({error:"The amount must match the approved total of "+o.approved.total+" NGN"},400);
+  const recorded=await this.s.transaction(async tx=>{const c=await tx.get(key);if(c.status!=="approved")return false;c.status="paid";c.paymentMode="transfer";c.bankReference=bankReference;c.paidAt=new Date().toISOString();await queueCommission(tx,c);await tx.put(key,c);return true});
+  return recorded?reply({status:"paid"}):reply({error:"Payment already recorded"},409);
+ }
  if(path==="/api/admin/fulfilment"){
   if(o.status!=="paid"&&o.status!=="in_fulfilment")return reply({error:"Verified live payment required"},409);
   const stage=clean(x.stage,40),evidence=clean(x.evidence,500),allowed=["app_creation","domain_setup","hosting_ssl","handover"];
@@ -58,7 +96,7 @@ export class HostRxOrders{
  if(path==="/api/admin/plan"){
   if(!env.SWARMLAB_ADMIN_TOKEN)return reply({error:"SwarmLab credential not configured"},503);
   const mission="Prepare a non-executing HostRx fulfilment plan for the following service selections. Do not purchase, deploy, register, charge, or claim any action occurred. Separate registration, quote review, payment verification, BuildRx creation, domain ownership, SSL and handover. Service selections: "+JSON.stringify({hosting:o.quote.hosting,build:o.quote.build,domainMode:o.quote.domainMode});
-  const res=await fetch("https://swarmlab.mabrigkorie.org/api/run",{method:"POST",redirect:"error",headers:{Authorization:"Bearer "+env.SWARMLAB_ADMIN_TOKEN,"Content-Type":"application/json"},body:JSON.stringify({mission,consent:true,provider:"openrouter",save:false}),signal:AbortSignal.timeout(120000)});
+  const res=await fetch("https://swarmlab.mabrigkorie.org/api/run",{method:"POST",redirect:"manual",headers:{Authorization:"Bearer "+env.SWARMLAB_ADMIN_TOKEN,"Content-Type":"application/json"},body:JSON.stringify({mission,consent:true,provider:"openrouter",save:false}),signal:AbortSignal.timeout(120000)});
   if(!res.ok)return reply({error:"SwarmLab unavailable",upstreamStatus:res.status},503);
   const plan=await res.json();return reply({status:plan.status,results:plan.results,verification:plan.verification});
  }
@@ -79,7 +117,7 @@ export class HostRxOrders{
   if(!o.reference||o.paymentMode!==mode)return reply({error:"No matching payment session"},409);
   const p=await provider(env,"/transaction/verify/"+encodeURIComponent(o.reference));
   if(p.status!=="success"||p.reference!==o.reference||p.amount!==o.approved.total*100||p.currency!=="NGN"||p.domain!==mode)return reply({error:"Payment not verified"},409);
-  await this.s.transaction(async tx=>{const c=await tx.get(key);if(c.reference===o.reference&&c.status==="payment_pending"){c.status=mode==="live"?"paid":"test_paid";await tx.put(key,c)}});
+  await this.s.transaction(async tx=>{const c=await tx.get(key);if(c.reference===o.reference&&c.status==="payment_pending"){c.status=mode==="live"?"paid":"test_paid";c.paidAt=new Date().toISOString();if(mode==="live")await queueCommission(tx,c);await tx.put(key,c)}});
   return reply(visible(await this.s.get(key)));
  }
  return reply({error:"Not found"},404);

@@ -73,3 +73,4 @@ footer{background:var(--ink);color:#fff;padding-block:32px!important;display:fle
 .talk button:hover{border-color:#8fc678}.talk button[aria-pressed=true]{border-color:#0b6b3a}
 .answer{font-weight:550;min-height:4.7em}
 @media(max-width:860px){.learn{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.topics{columns:1}}
+.hint{display:block;margin-top:6px;font-size:15px;font-weight:450;color:var(--soft)}

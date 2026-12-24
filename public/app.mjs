@@ -61,6 +61,30 @@ replies.forEach(b => b.onclick = () => {
   $("lessonNote").textContent = lessonNotes[b.dataset.reply];
 });
 
+/* DDEI affiliate referrals. Never block the page if storage or the network fails. */
+const DDEI_API = "https://api.ddei.online";
+const referral = (() => {
+  const clean = v => { const c = String(v || "").trim().toUpperCase(); return /^DDEI-[0-9A-F]{8}$/.test(c) ? c : ""; };
+  const incoming = clean(new URLSearchParams(location.search).get("ref"));
+  try {
+    if (!incoming) return clean(localStorage.getItem("hostrx-referral"));
+    localStorage.setItem("hostrx-referral", incoming);
+    let visitor = localStorage.getItem("hostrx-visitor");
+    if (!visitor) localStorage.setItem("hostrx-visitor", visitor = crypto.randomUUID());
+    fetch(DDEI_API + "/api/affiliates/click", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ referralCode: incoming, sessionId: visitor, product: "HOSTRX" }) }).catch(() => {});
+  } catch {}
+  return incoming;
+})();
+if (referral) {
+  $("f-referral").value = referral;
+  document.querySelectorAll("a[data-shop]").forEach(a => {
+    const link = new URL(a.href);
+    link.searchParams.set("text", `Referral code ${referral}. ${link.searchParams.get("text")}`);
+    a.href = link.href;
+  });
+}
+$("f-referral").onchange = e => { e.target.value = e.target.value.trim().toUpperCase(); };
+
 /* Price and request form */
 const form = $("order"), track = $("tracking");
 const itemNames = { "Annual hosting": "Yearly hosting and support", "One-time website / app setup": "Set-up, paid once", "Domain registration": "Web address", hosting: "Yearly hosting and support", setup: "Set-up, paid once", domain: "Web address" };
