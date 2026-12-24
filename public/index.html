@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HostRx | Online shops and training for local traders</title>
-<meta name="description" content="We put your shop online and your orders come on WhatsApp. Shop set-up ₦50,000, then ₦35,000 a year. Live online WhatsApp selling classes too. A service of MABRIG Technologies, Nsukka.">
+<meta name="description" content="We put your shop online and your orders come on WhatsApp. ₦150,000 for the first year with your own web address, then ₦35,000 a year plus the web address renewal. Live online WhatsApp selling classes too. A service of MABRIG Technologies, Nsukka.">
 <meta property="og:title" content="HostRx: your shop online, orders on WhatsApp">
 <meta property="og:description" content="We take the photos, enter the prices and set up your online shop. You sell.">
 <meta property="og:url" content="https://hostrx.online/">
@@ -27,10 +27,10 @@
     <h1>We put your shop online. Orders come on WhatsApp.</h1>
     <p class="lead">We take the photos, enter your prices and set everything up. You keep selling.</p>
     <div class="actions">
-      <a class="btn wa" href="https://wa.me/2347065342818?text=Hello%20HostRx%2C%20I%20want%20an%20online%20shop.%20I%20sell%3A%20">Chat on WhatsApp</a>
+      <a class="btn wa" data-shop href="https://wa.me/2347065342818?text=Hello%20HostRx%2C%20I%20want%20an%20online%20shop.%20I%20sell%3A%20">Chat on WhatsApp</a>
       <a class="btn line" href="#request">Request a shop</a>
     </div>
-    <p class="from"><strong>₦50,000</strong> to set up, then <strong>₦35,000</strong> a year. Want to learn to sell online? <a href="#training">See our training</a>.</p>
+    <p class="from"><strong>₦150,000</strong> for the first year, with your own web address. Then <strong>₦35,000</strong> a year plus the web address renewal. Want to learn to sell online? <a href="#training">See our training</a>.</p>
   </div>
   <div class="stall">
     <svg class="awning" viewBox="0 0 560 150" preserveAspectRatio="none" aria-hidden="true">
@@ -62,9 +62,9 @@
   <div class="plans">
     <article class="main">
       <h3>Online shop</h3>
-      <p class="sum">₦50,000 <span>once, for set-up</span></p>
-      <p class="sum">₦35,000 <span>every year</span></p>
-      <ul><li>Photos and product list</li><li>Orders sent to your WhatsApp</li><li>A page where you change prices and stock</li><li>Training, hosting and support</li></ul>
+      <p class="sum">₦150,000 <span>for the first year</span></p>
+      <p class="sum">₦35,000 <span>a year after that, plus the web address renewal</span></p>
+      <ul><li>Your own web address, like yourshop.com</li><li>Photos and product list</li><li>Orders sent to your WhatsApp</li><li>A page where you change prices and stock</li><li>Training, hosting and support</li></ul>
       <button class="btn" type="button" data-build="store" data-hosting="business">Request a shop</button>
     </article>
     <article>
@@ -80,7 +80,7 @@
       <button class="btn line" type="button" data-build="app" data-hosting="custom">Ask for a price</button>
     </article>
   </div>
-  <p class="note">Your own web address, such as yourshop.com, costs extra. We tell you the full price first, and you pay nothing until you agree to it.</p>
+  <p class="note">A web address of your own is included with an online shop. With a simple website it costs extra. We tell you the full price first, and you pay nothing until you agree to it.</p>
 </section>
 
 <section class="band sunny" id="training">
@@ -125,14 +125,14 @@
     <details><summary>Will you come to my shop?</summary><p>Yes, in Nsukka. If you are in another town, message us first and we will tell you what we can do.</p></details>
     <details><summary>Where is the class held?</summary><p>Online. You need a phone or computer, and data. We will send you the link before the class.</p></details>
     <details><summary>Can I take the class without buying a shop?</summary><p>Yes. The class is open to anyone who wants to sell on WhatsApp. If we build your shop, we also teach you how to run it.</p></details>
-    <details><summary>What do I pay after the first year?</summary><p>₦35,000 a year for an online shop, or ₦15,000 for a simple website. If you have your own web address, its yearly renewal is added.</p></details>
+    <details><summary>What do I pay after the first year?</summary><p>₦35,000 a year for an online shop, or ₦15,000 for a simple website. The yearly renewal of your web address is added. We tell you that price before you pay.</p></details>
     <details><summary>Who runs HostRx?</summary><p>HostRx is a service of <a href="https://www.mabrigkorie.org/">MABRIG Technologies</a> in Nsukka, Enugu State.</p></details>
   </div>
 </section>
 
 <section class="band pale" id="request">
   <h2>Request your shop</h2>
-  <p class="intro">Fill this in and we will reply with a full price. This is not a payment. If you have no email address, <a href="https://wa.me/2347065342818?text=Hello%20HostRx%2C%20I%20want%20an%20online%20shop.%20I%20sell%3A%20">message us on WhatsApp</a>.</p>
+  <p class="intro">Fill this in and we will reply with a full price. This is not a payment. If you have no email address, <a data-shop href="https://wa.me/2347065342818?text=Hello%20HostRx%2C%20I%20want%20an%20online%20shop.%20I%20sell%3A%20">message us on WhatsApp</a>.</p>
   <div class="split">
     <form id="order">
       <div class="two">
@@ -142,11 +142,12 @@
       <label>Email<input id="f-email" name="email" type="email" required maxlength="254" autocomplete="email"></label>
       <label>What do you sell, and where is your shop?<textarea id="f-details" name="details" required maxlength="1400" placeholder="Example: frozen chicken and fish, Ogige Market"></textarea></label>
       <div class="two">
-        <label>What do you want?<select id="f-build" name="build"><option value="store">Online shop, ₦50,000</option><option value="website">Simple website, ₦25,000</option><option value="app">Something bigger, ask for a price</option><option value="none">No set-up, hosting only</option></select></label>
-        <label>Yearly hosting and support<select id="f-hosting" name="hosting"><option value="business">Shop, ₦35,000 a year</option><option value="starter">Simple website, ₦15,000 a year</option><option value="custom">Bigger project, ask for a price</option><option value="none">None</option></select></label>
+        <label>What do you want?<select id="f-build" name="build"><option value="store">Online shop, ₦150,000 first year</option><option value="website">Simple website, ₦25,000</option><option value="app">Something bigger, ask for a price</option><option value="none">No set-up, hosting only</option></select></label>
+        <label id="hostingRow" hidden>Yearly hosting and support<select id="f-hosting" name="hosting"><option value="business">Shop, ₦35,000 a year</option><option value="starter">Simple website, ₦15,000 a year</option><option value="custom">Bigger project, ask for a price</option><option value="none">None</option></select></label>
       </div>
-      <label>Web address<select id="f-mode" name="domainMode"><option value="none">I do not need one yet</option><option value="buy">Get me a new one</option><option value="existing">I already have one</option></select></label>
+      <label>Web address<select id="f-mode" name="domainMode"><option value="none">Not sure yet</option><option value="buy">Get me a new one</option><option value="existing">I already have one</option></select></label>
       <label id="domainRow" hidden>Which web address?<input id="f-domain" name="domain" placeholder="yourshop.com" maxlength="253" autocapitalize="none" spellcheck="false"></label>
+      <label>Referral code, if someone sent you<input id="f-referral" name="referralCode" maxlength="24" pattern="\s*[Dd][Dd][Ee][Ii]-[0-9A-Fa-f]{8}\s*" title="It looks like DDEI-1A2B3C4D" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-describedby="referralNote"><span id="referralNote" class="hint">If you pay for a shop or website, we tell the DDEI affiliate programme the amount so this person can earn commission. You pay the same price.</span></label>
       <label class="check"><input id="f-consent" name="consent" type="checkbox" required><span>HostRx may keep these details to prepare my request.</span></label>
       <button class="btn" type="submit">Send request</button>
       <p id="orderStatus" class="status" role="status"></p>
@@ -173,7 +174,7 @@
 </main>
 <footer class="band">
   <p><b>HostRx</b>, a service of <a href="https://www.mabrigkorie.org/">MABRIG Technologies</a>, Nsukka, Enugu State</p>
-  <p><a href="https://wa.me/2347065342818">WhatsApp 0706 534 2818</a> <a href="mailto:mabrig@mabrigkorie.org">Email and privacy requests</a></p>
+  <p><a href="https://wa.me/2347065342818">WhatsApp 0706 534 2818</a> <a href="mailto:mabrig@mabrigkorie.org">Email and privacy requests</a> <a href="https://ddei.online/affiliates">Earn by referring shops</a></p>
 </footer>
 </body>
 </html>

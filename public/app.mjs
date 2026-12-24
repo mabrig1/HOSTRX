@@ -61,15 +61,39 @@ replies.forEach(b => b.onclick = () => {
   $("lessonNote").textContent = lessonNotes[b.dataset.reply];
 });
 
+/* DDEI affiliate referrals. Never block the page if storage or the network fails. */
+const DDEI_API = "https://api.ddei.online";
+const referral = (() => {
+  const clean = v => { const c = String(v || "").trim().toUpperCase(); return /^DDEI-[0-9A-F]{8}$/.test(c) ? c : ""; };
+  const incoming = clean(new URLSearchParams(location.search).get("ref"));
+  try {
+    if (!incoming) return clean(localStorage.getItem("hostrx-referral"));
+    localStorage.setItem("hostrx-referral", incoming);
+    let visitor = localStorage.getItem("hostrx-visitor");
+    if (!visitor) localStorage.setItem("hostrx-visitor", visitor = crypto.randomUUID());
+    fetch(DDEI_API + "/api/affiliates/click", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ referralCode: incoming, sessionId: visitor, product: "HOSTRX" }) }).catch(() => {});
+  } catch {}
+  return incoming;
+})();
+if (referral) {
+  $("f-referral").value = referral;
+  document.querySelectorAll("a[data-shop]").forEach(a => {
+    const link = new URL(a.href);
+    link.searchParams.set("text", `Referral code ${referral}. ${link.searchParams.get("text")}`);
+    a.href = link.href;
+  });
+}
+$("f-referral").onchange = e => { e.target.value = e.target.value.trim().toUpperCase(); };
+
 /* Price and request form */
 const form = $("order"), track = $("tracking");
 const itemNames = { "Annual hosting": "Yearly hosting and support", "One-time website / app setup": "Set-up, paid once", "Domain registration": "Web address", hosting: "Yearly hosting and support", setup: "Set-up, paid once", domain: "Web address" };
 function lines(target, items, total, label, note) {
   target.replaceChildren();
   for (const f of items) {
-    if (f.ngn === 0) continue;
+    if (f.ngn === 0 && !f.included) continue;
     const row = el("div", null, "line-item");
-    row.append(el("span", itemNames[f.item] || f.item), el("strong", f.ngn === null ? "We will tell you" : naira(f.ngn)));
+    row.append(el("span", itemNames[f.item] || f.item), el("strong", f.included ? "Included" : f.ngn === null ? "We will tell you" : naira(f.ngn)));
     target.append(row);
   }
   target.append(el("p", label + ": " + naira(total), "total"));
@@ -84,6 +108,7 @@ let turn = 0;
 async function refreshPrice() {
   const mine = ++turn, v = choices();
   $("domainRow").hidden = v.domainMode === "none";
+  $("hostingRow").hidden = v.build === "store";
   form.elements.domain.required = v.domainMode !== "none";
   try {
     const q = await api("quote", { hosting: v.hosting, build: v.build, domainMode: v.domainMode, domain: "example.com" });

@@ -38,5 +38,19 @@
   ],
   "vars": {
     "ENABLE_PAYMENTS": "false"
+  },
+  // Branch builds. Each preview gets its own empty order storage and no secrets.
+  "previews": {
+    "durable_objects": {
+      "bindings": [
+        {
+          "name": "ORDERS",
+          "class_name": "HostRxOrders"
+        }
+      ]
+    },
+    "vars": {
+      "ENABLE_PAYMENTS": "false"
+    }
   }
 }
