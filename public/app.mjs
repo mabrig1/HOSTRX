@@ -16,7 +16,11 @@ async function run(button, status, fn) {
   try { await fn(); } catch (e) { status.textContent = e.message; } finally { button.disabled = false; }
 }
 
-/* Sample shop in the hero: nothing is sent anywhere. */
+/* ---------------------------------------------------------------
+   Sample shop in the hero. Nothing is sent anywhere and the bank
+   account below is made up: it shows a trader how the real flow
+   looks — order, transfer, confirm.
+----------------------------------------------------------------*/
 const goods = [
   ["Rice, 5 kg", 9500, '<path d="M12 14q12-6 24 0l5 34q-17 6-34 0Z" fill="#f3ead8"/><path d="M27 12q5 0 9 2l5 34q-6 2-11 2.5Z" fill="#d9c9a8"/><path d="M12 14q12 5 24 0l-3-7q-9 3-18 0Z" fill="#b92612"/><path d="M15 27h18l1 11H14Z" fill="#b92612"/>'],
   ["Eggs, 1 crate", 6200, '<g fill="#e2a878"><ellipse cx="13" cy="27" rx="7" ry="9"/><ellipse cx="25" cy="27" rx="7" ry="9"/><ellipse cx="37" cy="27" rx="7" ry="9"/></g><g fill="#f4cba6"><ellipse cx="11" cy="24" rx="3" ry="4"/><ellipse cx="23" cy="24" rx="3" ry="4"/><ellipse cx="35" cy="24" rx="3" ry="4"/></g><path d="M2 29q5 6 11 0 6 6 12 0 6 6 12 0 5 6 11 0l-4 17H6Z" fill="#8a7d74"/>'],
@@ -24,7 +28,9 @@ const goods = [
   ["Tomatoes, basket", 4000, '<g fill="#d5321b"><circle cx="15" cy="22" r="9"/><circle cx="34" cy="22" r="9"/><circle cx="25" cy="16" r="10"/></g><path d="M25 7l3 4 5-1-4 4H21l-4-4 5 1Z" fill="#2f7a35"/><path d="M4 26h42l-5 23H9Z" fill="#b87a3d"/><path d="M5 31h40M7 38h36M8 45h34" stroke="#8a5423" stroke-width="2"/>']
 ];
 const count = goods.map(() => 0);
-const buttons = goods.map(([name, price, art], i) => {
+let delivery = 0;
+
+const badges = goods.map(([name, price, art], i) => {
   const li = el("li"), b = el("button"), n = el("i");
   b.type = "button";
   b.innerHTML = `<svg viewBox="0 0 50 52" width="50" height="52" aria-hidden="true">${art}</svg>`;
@@ -34,21 +40,46 @@ const buttons = goods.map(([name, price, art], i) => {
   li.append(b); $("goods").append(li);
   return n;
 });
-const demoSum = () => goods.reduce((s, g, i) => s + g[1] * count[i], 0);
+const basketSum = () => goods.reduce((s, g, i) => s + g[1] * count[i], 0);
+const orderTotal = () => basketSum() + delivery;
+
 function showBasket() {
-  const total = demoSum();
+  const total = basketSum();
   $("demoTotal").textContent = total ? "Total " + naira(total) : "Your basket is empty";
   $("demoSend").disabled = !total;
 }
-$("demoSend").onclick = () => {
-  $("demoMsg").textContent = "Hello, I want to order:\n" + goods.map((g, i) => count[i] ? `${count[i]} × ${g[0]}: ${naira(g[1] * count[i])}\n` : "").join("") + "Total: " + naira(demoSum());
-  $("demoChat").hidden = false; $("demoBack").focus();
+function view(name) {
+  $("viewShop").hidden = name !== "shop";
+  $("viewPay").hidden = name !== "pay";
+  $("viewChat").hidden = name !== "chat";
+  $("basketBar").hidden = name !== "shop";
+}
+function showPayTotal() { $("payTotal").textContent = naira(orderTotal()); }
+
+const chips = document.querySelectorAll("[data-deliver]");
+chips.forEach(c => c.onclick = () => {
+  delivery = Number(c.dataset.deliver);
+  chips.forEach(x => x.classList.toggle("on", x === c));
+  showPayTotal();
+});
+
+$("demoSend").onclick = () => { showPayTotal(); view("pay"); $("paidBtn").focus(); };
+$("backShop").onclick = () => { view("shop"); $("goods").querySelector("button").focus(); };
+
+$("paidBtn").onclick = () => {
+  const items = goods.map((g, i) => count[i] ? `${count[i]} x ${g[0]}: ${naira(g[1] * count[i])}` : "").filter(Boolean);
+  if (delivery) items.push("Delivery: " + naira(delivery));
+  $("chatOrder").textContent = "Hello, I want to order:\n" + items.join("\n") + "\nTotal: " + naira(orderTotal());
+  $("chatProof").textContent = "Transfer receipt " + naira(orderTotal()) + " ✅";
+  view("chat");
+  $("demoBack").focus();
 };
 $("demoBack").onclick = () => {
-  count.fill(0); buttons.forEach(n => { n.hidden = true; });
-  $("demoChat").hidden = true; showBasket(); $("goods").querySelector("button").focus();
+  count.fill(0); badges.forEach(n => { n.hidden = true; });
+  delivery = 0; chips.forEach((x, i) => x.classList.toggle("on", i === 0));
+  view("shop"); showBasket(); $("goods").querySelector("button").focus();
 };
-count[0] = 1; buttons[0].textContent = 1; buttons[0].hidden = false; showBasket();
+count[0] = 1; badges[0].textContent = 1; badges[0].hidden = false; showBasket();
 
 /* Sample lesson */
 const lessonNotes = [
@@ -85,9 +116,14 @@ if (referral) {
 }
 $("f-referral").onchange = e => { e.target.value = e.target.value.trim().toUpperCase(); };
 
-/* Price and request form */
+/* ---------------------------------------------------------------
+   Price and request form
+----------------------------------------------------------------*/
 const form = $("order"), track = $("tracking");
-const itemNames = { "Annual hosting": "Yearly hosting and support", "One-time website / app setup": "Set-up, paid once", "Domain registration": "Web address", hosting: "Yearly hosting and support", setup: "Set-up, paid once", domain: "Web address" };
+const itemNames = {
+  "Annual hosting": "Yearly hosting and support", "One-time website / app setup": "Set-up, paid once", "Domain registration": "Web address",
+  hosting: "Yearly hosting and support", setup: "Set-up, paid once", domain: "Web address"
+};
 function lines(target, items, total, label, note) {
   target.replaceChildren();
   for (const f of items) {
@@ -97,25 +133,32 @@ function lines(target, items, total, label, note) {
     target.append(row);
   }
   target.append(el("p", label + ": " + naira(total), "total"));
-  if (note) target.append(el("p", note));
+  if (note) target.append(el("p", note, "fine"));
 }
 function showQuote(q) {
   const open = q.lines.some(l => l.ngn === null);
-  lines($("quote"), q.lines, q.knownSubtotal, open ? "Known so far" : "First-year total", "We confirm the final price before you pay.");
+  const renewalNote = q.build === "store" ? `Then ${naira(q.renewal)} a year, with your web address renewal inside it.`
+    : q.build === "page" ? "The same amount every year. Nothing extra."
+      : q.renewal ? `Then ${naira(q.renewal)} a year.` : "";
+  lines($("quote"), q.lines, q.knownSubtotal, open ? "Known so far" : "To pay now", [renewalNote, "We confirm the final price before you pay."].filter(Boolean).join(" "));
 }
 const choices = () => Object.fromEntries(new FormData(form));
 let turn = 0;
 async function refreshPrice() {
   const mine = ++turn, v = choices();
-  $("domainRow").hidden = v.domainMode === "none";
-  $("hostingRow").hidden = v.build === "store";
-  form.elements.domain.required = v.domainMode !== "none";
+  const isPage = v.build === "page";
+  if (isPage && form.elements.domainMode.value === "buy") form.elements.domainMode.value = "none";
+  $("hostingRow").hidden = v.build === "store" || isPage;
+  $("slugRow").hidden = !isPage;
+  $("modeRow").hidden = isPage;
+  $("domainRow").hidden = isPage || form.elements.domainMode.value === "none";
+  form.elements.domain.required = !isPage && form.elements.domainMode.value !== "none";
   try {
-    const q = await api("quote", { hosting: v.hosting, build: v.build, domainMode: v.domainMode, domain: "example.com" });
+    const q = await api("quote", { hosting: v.hosting, build: v.build, domainMode: isPage ? "none" : v.domainMode, domain: "example.com" });
     if (mine === turn) showQuote(q);
   } catch (e) { if (mine === turn) $("quote").replaceChildren(el("p", v.hosting === "none" && v.build === "none" && v.domainMode === "none" ? "Choose what you want to see the price." : e.message)); }
 }
-const matching = { store: "business", website: "starter", app: "custom" };
+const matching = { store: "business", page: "page", app: "custom" };
 form.elements.build.addEventListener("change", e => { if (matching[e.target.value]) form.elements.hosting.value = matching[e.target.value]; });
 for (const n of ["build", "hosting", "domainMode"]) form.elements[n].addEventListener("change", refreshPrice);
 document.querySelectorAll("[data-build]").forEach(b => b.onclick = () => {
@@ -124,16 +167,30 @@ document.querySelectorAll("[data-build]").forEach(b => b.onclick = () => {
 });
 form.onsubmit = e => {
   e.preventDefault();
-  const site = form.elements.domain;
+  const isPage = form.elements.build.value === "page";
+  const site = form.elements.domain, slug = form.elements.slug;
+  slug.value = slug.value.trim().toLowerCase().replace(/[^a-z0-9-]/g, "");
+  if (isPage && !/^[a-z0-9][a-z0-9-]{1,29}$/.test(slug.value)) {
+    $("orderStatus").textContent = "Choose a page name: small letters, numbers or dashes, like thestore.";
+    slug.focus();
+    return;
+  }
   site.value = site.value.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
-  if (form.elements.domainMode.value !== "none" && !/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,63}$/.test(site.value)) {
+  if (!isPage && form.elements.domainMode.value !== "none" && !/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,63}$/.test(site.value)) {
     $("orderStatus").textContent = "Check the web address. It should look like yourshop.com, with no spaces.";
     site.focus();
     return;
   }
   run(e.submitter, $("orderStatus"), async () => {
-    const { phone, ...v } = choices();
-    const x = await api("orders", { ...v, domain: v.domain.trim(), details: `WhatsApp: ${phone.trim()}\n${v.details}`, consent: form.elements.consent.checked });
+    const { phone, slug: pageName, ...v } = choices();
+    const wanted = isPage ? `Page name: hostrx.online/${pageName}\n` : "";
+    const x = await api("orders", {
+      ...v,
+      domainMode: isPage ? "none" : v.domainMode,
+      domain: isPage ? "" : v.domain.trim(),
+      details: `WhatsApp: ${phone.trim()}\n${wanted}${v.details}`,
+      consent: form.elements.consent.checked
+    });
     showQuote(x.quote);
     track.elements.id.value = x.id; track.elements.token.value = x.token; track.elements.token.type = "text";
     $("orderStatus").textContent = "Request sent. Copy your request number and private key below before you leave this page.";
@@ -152,7 +209,7 @@ $("copyKeys").onclick = async () => {
 const paymentsOn = fetch("/api/health").then(r => r.json()).then(j => j.payments === true).catch(() => false);
 const creds = () => ({ id: track.elements.id.value.trim(), token: track.elements.token.value.trim() });
 const statusText = { requested: "We have your request and are preparing your price.", approved: "Your price is ready. Please check it below.", payment_pending: "Waiting for your payment.", paid: "Payment received. We will start work.", test_paid: "Test payment recorded. No real money was taken.", in_fulfilment: "We are working on it.", completed: "Finished and handed over to you." };
-const stageText = { app_creation: "Shop or website built", domain_setup: "Web address connected", hosting_ssl: "Site online and secure", handover: "Handed over to you" };
+const stageText = { app_creation: "Shop or page built", domain_setup: "Web address connected", hosting_ssl: "Site online and secure", handover: "Handed over to you" };
 async function display(o) {
   const online = await paymentsOn;
   const box = $("trackingResult");

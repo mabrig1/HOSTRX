@@ -1,17 +1,25 @@
 const reply=(data,status=200)=>Response.json(data,{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer"}});
-const prices={none:0,starter:15000,business:35000,custom:0};
-// A shop costs 150,000 NGN for the first year: set-up, hosting and its web address.
-const setup={none:0,website:25000,store:115000,app:0};
+// Charged every year. An online shop's first year is already inside its set-up fee below.
+const prices={none:0,page:25000,business:100000,custom:0};
+// Charged once. A shop costs 150,000 NGN to set up, first year included: hosting and its web address.
+const setup={none:0,page:0,store:150000,app:0};
+// A shop pays nothing more until its second year; a page on hostrx.online is simply yearly.
+const yearOneIncluded=b=>b==="store";
 const domainValid=d=>d.length<=253&&/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i.test(d);
 const clean=(x,n)=>typeof x==="string"?x.trim().slice(0,n):"";
 function estimate(x){
  const hosting=x.hosting,build=x.build,domainMode=x.domainMode;
  if(!Object.hasOwn(prices,hosting)||!Object.hasOwn(setup,build)||!["none","existing","buy"].includes(domainMode))throw Error("Invalid service");
  if(build==="store"&&hosting!=="business")throw Error("An online shop comes with shop hosting");
+ if(build==="page"&&hosting!=="page")throw Error("A page on hostrx.online comes with page hosting");
+ if(hosting==="page"&&domainMode==="buy")throw Error("A page on hostrx.online uses a hostrx.online address, so there is no web address to buy");
  const domain=clean(x.domain,253).toLowerCase();
  if(domainMode!=="none"&&!domainValid(domain))throw Error("Enter a valid domain");
  if(hosting==="none"&&build==="none"&&domainMode==="none")throw Error("Select at least one service");
- return {hosting,build,domainMode,domain:domainMode==="none"?"":domain,lines:[{item:"Annual hosting",ngn:hosting==="custom"?null:prices[hosting]},{item:"One-time website / app setup",ngn:build==="app"?null:setup[build]},build==="store"?{item:"Domain registration",ngn:0,included:true}:{item:"Domain registration",ngn:domainMode==="buy"?null:0}],knownSubtotal:prices[hosting]+setup[build],currency:"NGN",binding:false};
+ const yearly=hosting==="custom"?null:prices[hosting];
+ const hostingLine=yearOneIncluded(build)?{item:"Annual hosting",ngn:0,included:true}:{item:"Annual hosting",ngn:yearly};
+ const domainLine=build==="store"||hosting==="page"?{item:"Domain registration",ngn:0,included:true}:{item:"Domain registration",ngn:domainMode==="buy"?null:0};
+ return {hosting,build,domainMode,domain:domainMode==="none"?"":domain,lines:[{item:"One-time website / app setup",ngn:build==="app"?null:setup[build]},hostingLine,domainLine],knownSubtotal:setup[build]+(yearOneIncluded(build)?0:prices[hosting]),renewal:yearly,currency:"NGN",binding:false};
 }
 async function body(r){const reader=r.body?.getReader();if(!reader)throw Error("Missing body");const chunks=[];let n=0;try{while(true){const {done,value}=await reader.read();if(done)break;n+=value.length;if(n>12000){await reader.cancel();throw Error("Request too large");}chunks.push(value);}}finally{reader.releaseLock()}const bytes=new Uint8Array(n);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.length}const x=JSON.parse(new TextDecoder().decode(bytes));if(!x||typeof x!=="object"||Array.isArray(x))throw Error("Invalid input");return x;}
 async function matches(a,b){if(typeof a!=="string"||typeof b!=="string"||b.length<32)return false;const h=async v=>new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)));const [x,y]=await Promise.all([h(a),h(b)]);return x.reduce((v,c,i)=>v|(c^y[i]),0)===0;}
@@ -32,7 +40,7 @@ async function queueCommission(tx,o){
 async function reportSale(env,o){
  const hash=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(o.email.trim().toLowerCase())));
  // The email is hashed: DDEI only needs to check that affiliates are not buying from themselves.
- const sale={referralCode:o.referralCode,reference:"hostrx-"+o.id,product:"HostRx "+({store:"online shop",website:"website",app:"custom project"}[o.quote.build]||"hosting"),amountNGN:commissionable(o),soldAt:o.paidAt,buyerEmailHash:[...hash].map(b=>b.toString(16).padStart(2,"0")).join("")};
+ const sale={referralCode:o.referralCode,reference:"hostrx-"+o.id,product:"HostRx "+({store:"online shop",page:"page",app:"custom project"}[o.quote.build]||"hosting"),amountNGN:commissionable(o),soldAt:o.paidAt,buyerEmailHash:[...hash].map(b=>b.toString(16).padStart(2,"0")).join("")};
  const res=await fetch((env.DDEI_API_URL||"https://api.ddei.online")+"/api/affiliates/hostrx-sales",{method:"POST",redirect:"manual",headers:{Authorization:"Bearer "+env.HOSTRX_SALES_SECRET,"Content-Type":"application/json"},body:JSON.stringify(sale),signal:AbortSignal.timeout(15000)});
  if(res.status===400)return "refused";
  if(!res.ok)throw Error("DDEI answered "+res.status);

@@ -3,89 +3,239 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HostRx | Online shops and training for local traders</title>
-<meta name="description" content="We put your shop online and your orders come on WhatsApp. ₦150,000 for the first year with your own web address, then ₦35,000 a year plus the web address renewal. Live online WhatsApp selling classes too. A service of MABRIG Technologies, Nsukka.">
-<meta property="og:title" content="HostRx: your shop online, orders on WhatsApp">
-<meta property="og:description" content="We take the photos, enter the prices and set up your online shop. You sell.">
+<title>HostRx | Online shops for traders. Orders and payment on WhatsApp.</title>
+<meta name="description" content="We put your shop online. Customers pick what they want, the order lands on your WhatsApp, they transfer to your account and you confirm. ₦150,000 to set up, then ₦100,000 a year, web address included. Or a page for ₦25,000 a year on hostrx.online, Ogige Connect or Chop Nsukka.">
+<meta property="og:title" content="HostRx: your shop online, orders and payment on WhatsApp">
+<meta property="og:description" content="We take the photos, enter the prices and set up your online shop. Customers transfer to your own account. You confirm and deliver.">
 <meta property="og:url" content="https://hostrx.online/">
-<meta name="theme-color" content="#ffcb2e">
+<meta name="theme-color" content="#17100d">
 <link rel="preload" href="/fonts/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/home.css">
 <script type="module" src="/app.mjs"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="band">
-  <a class="logo" href="/">HostRx</a>
-  <nav aria-label="Main">
-    <a href="#how">How it works</a><a href="#price">Prices</a><a href="#training">Training</a><a href="#questions">Questions</a><a href="#track">Track request</a>
-  </nav>
+
+<header id="top">
+  <div class="inner">
+    <a class="logo" href="/"><span class="mark" aria-hidden="true"></span>HostRx</a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a><a href="#paid">Getting paid</a><a href="#price">Prices</a><a href="#markets">Markets</a><a href="#training">Training</a><a href="#questions">Questions</a><a href="#track">Track</a>
+    </nav>
+    <a class="btn sm wa" data-shop href="https://wa.me/2347065342818?text=Hello%20HostRx%2C%20I%20want%20an%20online%20shop.%20I%20sell%3A%20">WhatsApp us</a>
+  </div>
 </header>
+
 <main id="main">
-<section class="hero band">
-  <div class="pitch">
-    <h1>We put your shop online. Orders come on WhatsApp.</h1>
-    <p class="lead">We take the photos, enter your prices and set everything up. You keep selling.</p>
-    <div class="actions">
-      <a class="btn wa" data-shop href="https://wa.me/2347065342818?text=Hello%20HostRx%2C%20I%20want%20an%20online%20shop.%20I%20sell%3A%20">Chat on WhatsApp</a>
-      <a class="btn line" href="#request">Request a shop</a>
+
+<section class="hero">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="inner hero-grid">
+    <div class="pitch">
+      <p class="badge"><span class="pulse" aria-hidden="true"></span>Nsukka and beyond &middot; orders on WhatsApp</p>
+      <h1>Your shop online.<br><span class="hl">Orders and payment</span> on WhatsApp.</h1>
+      <p class="lead">We come to your shop, take the photos, enter your prices and set everything up. Customers order, transfer to <strong>your own account</strong>, and you confirm. You keep selling.</p>
+      <div class="actions">
+        <a class="btn wa big" data-shop href="https://wa.me/2347065342818?text=Hello%20HostRx%2C%20I%20want%20an%20online%20shop.%20I%20sell%3A%20">Chat on WhatsApp</a>
+        <a class="btn line big" href="#request">Request a shop</a>
+      </div>
+      <dl class="pricestrip">
+        <div><dt>Set up your shop</dt><dd>&#8358;150,000 <span>once, first year inside</span></dd></div>
+        <div><dt>After the first year</dt><dd>&#8358;100,000 <span>a year, web address included</span></dd></div>
+        <div class="alt"><dt>Just a page</dt><dd>&#8358;25,000 <span>a year on hostrx.online</span></dd></div>
+      </dl>
+      <p class="trust">No card needed. You pay nothing until you have seen your full price.</p>
     </div>
-    <p class="from"><strong>₦150,000</strong> for the first year, with your own web address. Then <strong>₦35,000</strong> a year plus the web address renewal. Want to learn to sell online? <a href="#training">See our training</a>.</p>
-  </div>
-  <div class="stall">
-    <svg class="awning" viewBox="0 0 560 150" preserveAspectRatio="none" aria-hidden="true">
-      <g id="stripes"><path fill="#d5321b" d="M40 0H100L80 112a40 30 0 0 1-80 0Z"/><path fill="#fff" d="M100 0h60v112a40 30 0 0 1-80 0Z"/><path fill="#d5321b" d="M160 0h60l20 112a40 30 0 0 1-80 0Z"/><path fill="#fff" d="M220 0h60l40 112a40 30 0 0 1-80 0Z"/><path fill="#d5321b" d="M280 0h60l60 112a40 30 0 0 1-80 0Z"/><path fill="#fff" d="M340 0h90l50 112a40 30 0 0 1-80 0Z"/><path fill="#d5321b" d="M430 0h90l40 112a40 30 0 0 1-80 0Z"/></g>
-      <path d="M40 0h480l8 22H32Z" fill="#241210" opacity=".18"/>
-    </svg>
-    <div class="phone" role="group" aria-label="Sample shop you can try">
-      <div class="bar"><b>Mama Ada Provisions</b><span>Sample shop. Tap to try it.</span></div>
-      <ul id="goods"></ul>
-      <div class="basket"><span id="demoTotal" role="status">Your basket is empty</span><button type="button" id="demoSend" disabled>Send order</button></div>
-      <div class="chat" id="demoChat" hidden><p class="bubble" id="demoMsg"></p><button type="button" id="demoBack">Back to shop</button></div>
+
+    <div class="stall">
+      <svg class="awning" viewBox="0 0 560 150" preserveAspectRatio="none" aria-hidden="true">
+        <g><path fill="#d5321b" d="M40 0H100L80 112a40 30 0 0 1-80 0Z"/><path fill="#fff" d="M100 0h60v112a40 30 0 0 1-80 0Z"/><path fill="#d5321b" d="M160 0h60l20 112a40 30 0 0 1-80 0Z"/><path fill="#fff" d="M220 0h60l40 112a40 30 0 0 1-80 0Z"/><path fill="#d5321b" d="M280 0h60l60 112a40 30 0 0 1-80 0Z"/><path fill="#fff" d="M340 0h90l50 112a40 30 0 0 1-80 0Z"/><path fill="#d5321b" d="M430 0h90l40 112a40 30 0 0 1-80 0Z"/></g>
+        <path d="M40 0h480l8 22H32Z" fill="#241210" opacity=".2"/>
+      </svg>
+      <div class="phone" role="group" aria-label="Sample shop you can try">
+        <div class="notch" aria-hidden="true"></div>
+        <div class="bar"><b>Mama Ada Provisions</b><span>Sample shop. Tap to try it.</span></div>
+
+        <div class="view" id="viewShop">
+          <ul id="goods"></ul>
+        </div>
+
+        <div class="view pad" id="viewPay" hidden>
+          <p class="step-label">Step 2 of 3 &middot; How to pay</p>
+          <div class="choose" role="group" aria-label="How do you want it?">
+            <button type="button" class="chip on" data-deliver="0">Pick up</button>
+            <button type="button" class="chip" data-deliver="500">Delivery +&#8358;500</button>
+          </div>
+          <p class="payline">Transfer <b id="payTotal">&#8358;0</b> to</p>
+          <div class="acct">
+            <p class="bank">Moniepoint MFB</p>
+            <p class="num">8012 345 678</p>
+            <p class="who">Mama Ada Provisions</p>
+          </div>
+          <p class="fine">Straight into your own bank account. HostRx never touches the money.</p>
+          <button type="button" id="paidBtn">I have sent the money</button>
+          <button type="button" class="ghost" id="backShop">Back to the shop</button>
+        </div>
+
+        <div class="view chat" id="viewChat" hidden>
+          <p class="step-label light">Step 3 of 3 &middot; On your WhatsApp</p>
+          <p class="bubble them" id="chatOrder"></p>
+          <p class="bubble them receipt" id="chatProof">Transfer receipt &#8358;0 &#9989;</p>
+          <p class="bubble you">Payment received. Your order is on the way.</p>
+          <button type="button" id="demoBack">Try it again</button>
+        </div>
+
+        <div class="basket" id="basketBar">
+          <span id="demoTotal" role="status">Your basket is empty</span>
+          <button type="button" id="demoSend" disabled>Order</button>
+        </div>
+      </div>
+      <div class="counter" aria-hidden="true"></div>
     </div>
-    <div class="counter" aria-hidden="true"></div>
   </div>
 </section>
 
-<section class="band" id="how">
-  <h2>How it works</h2>
-  <ol class="steps">
-    <li><h3>We visit your shop</h3><p>We photograph your goods and write down your sizes and prices.</p></li>
-    <li><h3>We set it up</h3><p>You check every photo and price before anyone else sees the shop.</p></li>
-    <li><h3>We train you</h3><p>You learn to change prices and stock from your phone.</p></li>
-    <li><h3>You get orders</h3><p>Customers pick what they want and send the full order to your WhatsApp.</p></li>
-  </ol>
-</section>
-
-<section class="band red" id="price">
-  <h2>Clear prices</h2>
-  <div class="plans">
-    <article class="main">
-      <h3>Online shop</h3>
-      <p class="sum">₦150,000 <span>for the first year</span></p>
-      <p class="sum">₦35,000 <span>a year after that, plus the web address renewal</span></p>
-      <ul><li>Your own web address, like yourshop.com</li><li>Photos and product list</li><li>Orders sent to your WhatsApp</li><li>A page where you change prices and stock</li><li>Training, hosting and support</li></ul>
-      <button class="btn" type="button" data-build="store" data-hosting="business">Request a shop</button>
-    </article>
-    <article>
-      <h3>Simple website</h3>
-      <p class="sum">₦25,000 <span>once, for set-up</span></p>
-      <p class="sum">₦15,000 <span>every year</span></p>
-      <p>For a business that needs a page with its services, address and phone number, but no shop.</p>
-      <button class="btn line" type="button" data-build="website" data-hosting="starter">Request a website</button>
-    </article>
-    <article>
-      <h3>Something bigger</h3>
-      <p>For a large catalogue, several branches or special features. Tell us what you need and we will give you a price.</p>
-      <button class="btn line" type="button" data-build="app" data-hosting="custom">Ask for a price</button>
-    </article>
+<section class="section" id="how">
+  <div class="inner">
+    <p class="eyebrow">How it works</p>
+    <h2>Four steps, and your shop is online</h2>
+    <ol class="steps">
+      <li><h3>We visit your shop</h3><p>We photograph your goods and write down your sizes and prices.</p></li>
+      <li><h3>We set it up</h3><p>You check every photo and price before anyone else sees the shop.</p></li>
+      <li><h3>We train you</h3><p>You learn to change prices and stock from your phone.</p></li>
+      <li><h3>You get orders</h3><p>Customers pick what they want and the full order lands on your WhatsApp.</p></li>
+    </ol>
   </div>
-  <p class="note">A web address of your own is included with an online shop. With a simple website it costs extra. We tell you the full price first, and you pay nothing until you agree to it.</p>
 </section>
 
-<section class="band sunny" id="training">
-  <div class="learn">
+<section class="section dark" id="paid">
+  <div class="inner paid-grid">
     <div>
+      <p class="eyebrow light">Getting paid</p>
+      <h2>The way you already sell &mdash; only faster</h2>
+      <p class="lead">No card machine, no Paystack, no waiting for anybody to pay you out. The customer transfers to your account number, exactly as they do today. The shop just does the typing for you.</p>
+      <ol class="flow">
+        <li><span>1</span><div><h3>They pick and send</h3><p>The order reaches your WhatsApp with every item, the total, their name, phone and delivery address.</p></div></li>
+        <li><span>2</span><div><h3>Your account goes out</h3><p>Your bank name, account number and the exact amount are already in the message. Nothing to type, nothing to spell out.</p></div></li>
+        <li><span>3</span><div><h3>They transfer and send the receipt</h3><p>The receipt comes back in the same chat, next to the order it belongs to.</p></div></li>
+        <li><span>4</span><div><h3>You confirm, then you send the goods</h3><p>You check your alert, tap confirm, and the customer is told. Money first, goods after.</p></div></li>
+      </ol>
+      <div class="actions">
+        <a class="btn wa" data-shop href="https://wa.me/2347065342818?text=Hello%20HostRx%2C%20I%20want%20an%20online%20shop.%20I%20sell%3A%20">Set mine up</a>
+        <a class="btn ghostline" href="#price">See the prices</a>
+      </div>
+    </div>
+    <aside class="paidcard">
+      <h3>Why traders like it this way</h3>
+      <ul class="ticks">
+        <li>The money lands in <b>your</b> account, the same minute</li>
+        <li>No percentage taken off every sale</li>
+        <li>No waiting two days for a payout</li>
+        <li>Works with Opay, Moniepoint, Palmpay, Kuda, GTB &mdash; any bank you already use</li>
+        <li>Your customers already know how to transfer</li>
+      </ul>
+      <p class="fine">Card payment inside the shop is not open yet. When it is, it will be your choice whether to use it.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="price">
+  <div class="inner">
+    <p class="eyebrow">Prices</p>
+    <h2>Clear prices, nothing hidden</h2>
+    <div class="plans">
+      <article class="plan feature">
+        <p class="tag">Most traders start here</p>
+        <h3>Online shop</h3>
+        <p class="sum">&#8358;150,000 <span>once, to set up</span></p>
+        <p class="then">then <b>&#8358;100,000 a year</b> &mdash; hosting, support and your web address renewal, all inside. The first year is already in the set-up.</p>
+        <ul class="ticks">
+          <li>Your own web address, like yourshop.com</li>
+          <li>We photograph your goods and enter your prices</li>
+          <li>Orders and payment details on your WhatsApp</li>
+          <li>Delivery or pick-up, and the fee added by itself</li>
+          <li>A page where you change prices and stock</li>
+          <li>Training, hosting and support</li>
+        </ul>
+        <button class="btn" type="button" data-build="store" data-hosting="business">Request a shop</button>
+      </article>
+
+      <article class="plan">
+        <h3>A page on hostrx.online</h3>
+        <p class="sum">&#8358;25,000 <span>a year, all in</span></p>
+        <p class="then">Your shop lives at <b>hostrx.online/yourshop</b>, or at your market's own address: <b>ogigeconnect</b> for Ogige Market, <b>chopnsukka</b> for food. Nothing up front, up to 30 products.</p>
+        <ul class="ticks">
+          <li>One page with your goods and prices</li>
+          <li>Orders on your WhatsApp</li>
+          <li>Delivery or pick-up with your own fee</li>
+          <li>Customers transfer to your account</li>
+          <li>Set-up and support included</li>
+        </ul>
+        <p class="fine">No web address of your own. Move up to a full shop whenever you are ready.</p>
+        <button class="btn line" type="button" data-build="page" data-hosting="page">Request a page</button>
+      </article>
+
+      <article class="plan">
+        <h3>Something bigger</h3>
+        <p class="sum">Let us talk</p>
+        <p class="then">For a large catalogue, several branches, or features made for your business.</p>
+        <ul class="ticks">
+          <li>Many branches or warehouses</li>
+          <li>Hundreds of products</li>
+          <li>Reports and staff accounts</li>
+          <li>A price we agree before any work starts</li>
+        </ul>
+        <button class="btn line" type="button" data-build="app" data-hosting="custom">Ask for a price</button>
+      </article>
+    </div>
+    <p class="note">We tell you the full price first, and you pay nothing until you agree to it. Prices are in naira and include everything listed.</p>
+  </div>
+</section>
+
+<section class="section" id="markets">
+  <div class="inner">
+    <p class="eyebrow">Nsukka markets</p>
+    <h2>A front door for your own market</h2>
+    <p class="lead">Your shop does not stand alone. It sits with the other traders of your market, at one address buyers already know, and every page works the same way: orders on WhatsApp, payment by transfer to your own account.</p>
+    <div class="market-cards">
+      <article class="ogige-card">
+        <p class="eyebrow">Ogige Market, Nsukka</p>
+        <h3>Ogige Connect</h3>
+        <p class="addr">ogigeconnect.hostrx.online</p>
+        <p>For the traders of Ogige Market: provisions, clothes, phones, hardware, anything you sell from your stall. Your goods, your prices, your WhatsApp, your account number.</p>
+      </article>
+      <article class="ogige-card chop">
+        <p class="eyebrow">Food in Nsukka</p>
+        <h3>Chop Nsukka</h3>
+        <p class="addr">chopnsukka.hostrx.online</p>
+        <p>For restaurants, food vendors and anyone cooking for sale in Nsukka. Your menu with photos and prices, delivery or pick-up, and the order straight to your WhatsApp.</p>
+      </article>
+    </div>
+    <div class="ogige-card wide">
+      <div class="two-ways">
+        <div>
+          <h3>Set it up yourself</h3>
+          <p>Create your page, upload your photos, type your prices and start sharing your link. You look for your own customers, the way you do in the market.</p>
+        </div>
+        <div>
+          <h3>Or we do it for you</h3>
+          <p>We come to your stall or kitchen, photograph everything, enter every price and hand you the finished page. Then we show you how to change it yourself.</p>
+        </div>
+      </div>
+      <p class="sum small-sum">&#8358;25,000 <span>a year, either way, up to 30 products</span></p>
+      <div class="actions">
+        <a class="btn wa" data-shop href="https://wa.me/2347065342818?text=Hello%20HostRx%2C%20I%20want%20a%20page%20for%20my%20business%20in%20Nsukka.%20I%20sell%3A%20">Claim your page</a>
+        <a class="btn ghostline" href="#request">Request it here</a>
+      </div>
+      <p class="fine">Buyers pay you by transfer and you confirm, exactly as on every other HostRx shop. HostRx takes nothing from your sales.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section sunny" id="training">
+  <div class="inner learn">
+    <div>
+      <p class="eyebrow">Training</p>
       <h2>Learn to sell on WhatsApp</h2>
       <p class="lead">Live online classes for traders, shop owners and anyone who wants to start selling. Join from where you are, even if you do not buy a shop from us.</p>
       <ul class="topics">
@@ -110,71 +260,105 @@
       <div class="talk">
         <p class="theirs">Good morning. How much is the 5 kg rice?</p>
         <button type="button" data-reply="0" aria-pressed="false">9,500</button>
-        <button type="button" data-reply="1" aria-pressed="false">Good morning! The 5 kg rice is ₦9,500 and it is in stock. Pick up today, or should we deliver? Where are you?</button>
+        <button type="button" data-reply="1" aria-pressed="false">Good morning! The 5 kg rice is &#8358;9,500 and it is in stock. Pick up today, or should we deliver? Where are you?</button>
       </div>
       <p id="lessonNote" class="answer" role="status">Tap the reply you would send.</p>
     </div>
   </div>
 </section>
 
-<section class="band" id="questions">
-  <h2>Questions traders ask</h2>
-  <div class="faq">
-    <details open><summary>Do I need a computer?</summary><p>No. You can manage your shop from your phone.</p></details>
-    <details><summary>How will customers pay me?</summary><p>They pay you directly by transfer, POS or cash. Card payment inside the shop is not available yet.</p></details>
-    <details><summary>Will you come to my shop?</summary><p>Yes, in Nsukka. If you are in another town, message us first and we will tell you what we can do.</p></details>
-    <details><summary>Where is the class held?</summary><p>Online. You need a phone or computer, and data. We will send you the link before the class.</p></details>
-    <details><summary>Can I take the class without buying a shop?</summary><p>Yes. The class is open to anyone who wants to sell on WhatsApp. If we build your shop, we also teach you how to run it.</p></details>
-    <details><summary>What do I pay after the first year?</summary><p>₦35,000 a year for an online shop, or ₦15,000 for a simple website. The yearly renewal of your web address is added. We tell you that price before you pay.</p></details>
-    <details><summary>Who runs HostRx?</summary><p>HostRx is a service of <a href="https://www.mabrigkorie.org/">MABRIG Technologies</a> in Nsukka, Enugu State.</p></details>
+<section class="section" id="questions">
+  <div class="inner">
+    <p class="eyebrow">Questions</p>
+    <h2>Questions traders ask</h2>
+    <div class="faq">
+      <details open><summary>Do I need a computer?</summary><p>No. You can manage your shop from your phone.</p></details>
+      <details><summary>How will customers pay me?</summary><p>They transfer to your own bank account, the way Nigerians already pay. The shop puts your bank name, account number and the exact amount into the order message, so there is nothing to type. The customer sends the receipt in the same chat, you check your bank alert and confirm. Then you send the goods.</p></details>
+      <details><summary>Does HostRx hold my money?</summary><p>No, never. The money goes from your customer straight into your account. We take no percentage of your sales.</p></details>
+      <details><summary>What is the difference between a shop and a page?</summary><p>A shop has its own web address, like yourshop.com, and costs &#8358;150,000 to set up, then &#8358;100,000 a year. A page lives at hostrx.online/yourshop and costs &#8358;25,000 a year with nothing up front. Both send orders to your WhatsApp and both take delivery orders.</p></details>
+      <details><summary>Can customers choose delivery?</summary><p>Yes. They pick delivery or pick-up and type their address. Your delivery fee is added to the total, so the amount they transfer is already correct.</p></details>
+      <details><summary>I sell in Ogige Market, or I sell food. Is there something for us?</summary><p>Yes: Ogige Connect, at ogigeconnect.hostrx.online. Food businesses have Chop Nsukka, at chopnsukka.hostrx.online. Both are the same &#8358;25,000 a year page, up to 30 products, but the shops of one market sit together at one address. Set yours up yourself, or we come to you and do it.</p></details>
+      <details><summary>Will you come to my shop?</summary><p>Yes, in Nsukka. If you are in another town, message us first and we will tell you what we can do.</p></details>
+      <details><summary>What do I pay after the first year?</summary><p>&#8358;100,000 a year for an online shop, with the web address renewal already inside it. A page on hostrx.online stays at &#8358;25,000 a year. We tell you before anything is due.</p></details>
+      <details><summary>Can I take the class without buying a shop?</summary><p>Yes. The class is open to anyone who wants to sell on WhatsApp. If we build your shop, we also teach you how to run it.</p></details>
+      <details><summary>Who runs HostRx?</summary><p>HostRx is a service of <a href="https://www.mabrigkorie.org/">MABRIG Technologies</a> in Nsukka, Enugu State.</p></details>
+    </div>
   </div>
 </section>
 
-<section class="band pale" id="request">
-  <h2>Request your shop</h2>
-  <p class="intro">Fill this in and we will reply with a full price. This is not a payment. If you have no email address, <a data-shop href="https://wa.me/2347065342818?text=Hello%20HostRx%2C%20I%20want%20an%20online%20shop.%20I%20sell%3A%20">message us on WhatsApp</a>.</p>
-  <div class="split">
-    <form id="order">
-      <div class="two">
-        <label>Your name<input id="f-name" name="name" required maxlength="100" autocomplete="name"></label>
-        <label>WhatsApp number<input id="f-phone" name="phone" type="tel" required maxlength="25" autocomplete="tel" placeholder="0803 000 0000"></label>
-      </div>
-      <label>Email<input id="f-email" name="email" type="email" required maxlength="254" autocomplete="email"></label>
-      <label>What do you sell, and where is your shop?<textarea id="f-details" name="details" required maxlength="1400" placeholder="Example: frozen chicken and fish, Ogige Market"></textarea></label>
-      <div class="two">
-        <label>What do you want?<select id="f-build" name="build"><option value="store">Online shop, ₦150,000 first year</option><option value="website">Simple website, ₦25,000</option><option value="app">Something bigger, ask for a price</option><option value="none">No set-up, hosting only</option></select></label>
-        <label id="hostingRow" hidden>Yearly hosting and support<select id="f-hosting" name="hosting"><option value="business">Shop, ₦35,000 a year</option><option value="starter">Simple website, ₦15,000 a year</option><option value="custom">Bigger project, ask for a price</option><option value="none">None</option></select></label>
-      </div>
-      <label>Web address<select id="f-mode" name="domainMode"><option value="none">Not sure yet</option><option value="buy">Get me a new one</option><option value="existing">I already have one</option></select></label>
-      <label id="domainRow" hidden>Which web address?<input id="f-domain" name="domain" placeholder="yourshop.com" maxlength="253" autocapitalize="none" spellcheck="false"></label>
-      <label>Referral code, if someone sent you<input id="f-referral" name="referralCode" maxlength="24" pattern="\s*[Dd][Dd][Ee][Ii]-[0-9A-Fa-f]{8}\s*" title="It looks like DDEI-1A2B3C4D" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-describedby="referralNote"><span id="referralNote" class="hint">If you pay for a shop or website, we tell the DDEI affiliate programme the amount so this person can earn commission. You pay the same price.</span></label>
-      <label class="check"><input id="f-consent" name="consent" type="checkbox" required><span>HostRx may keep these details to prepare my request.</span></label>
-      <button class="btn" type="submit">Send request</button>
-      <p id="orderStatus" class="status" role="status"></p>
+<section class="section pale" id="request">
+  <div class="inner">
+    <p class="eyebrow">Request</p>
+    <h2>Request your shop</h2>
+    <p class="intro">Fill this in and we will reply with a full price. This is not a payment. If you have no email address, <a data-shop href="https://wa.me/2347065342818?text=Hello%20HostRx%2C%20I%20want%20an%20online%20shop.%20I%20sell%3A%20">message us on WhatsApp</a>.</p>
+    <div class="split">
+      <form id="order">
+        <div class="two">
+          <label>Your name<input id="f-name" name="name" required maxlength="100" autocomplete="name"></label>
+          <label>WhatsApp number<input id="f-phone" name="phone" type="tel" required maxlength="25" autocomplete="tel" placeholder="0803 000 0000"></label>
+        </div>
+        <label>Email<input id="f-email" name="email" type="email" required maxlength="254" autocomplete="email"></label>
+        <label>What do you sell, and where is your shop?<textarea id="f-details" name="details" required maxlength="1400" placeholder="Example: frozen chicken and fish, Ogige Market"></textarea></label>
+        <div class="two">
+          <label>What do you want?<select id="f-build" name="build">
+            <option value="store">Online shop, &#8358;150,000 to set up</option>
+            <option value="page">Page on hostrx.online, &#8358;25,000 a year</option>
+            <option value="app">Something bigger, ask for a price</option>
+            <option value="none">No set-up, hosting only</option>
+          </select></label>
+          <label id="hostingRow" hidden>Yearly hosting and support<select id="f-hosting" name="hosting">
+            <option value="business">Shop, &#8358;100,000 a year</option>
+            <option value="page">Page, &#8358;25,000 a year</option>
+            <option value="custom">Bigger project, ask for a price</option>
+            <option value="none">None</option>
+          </select></label>
+        </div>
+        <label id="slugRow" hidden>What should your page be called?<span class="prefix-wrap"><span class="prefix">hostrx.online/</span><input id="f-slug" name="slug" maxlength="30" placeholder="thestore" autocapitalize="none" spellcheck="false" autocomplete="off"></span><span class="hint">Small letters and numbers. We check it is free before we set it up. Selling in Ogige Market, or selling food? Say so below and we put you on your market's address instead.</span></label>
+        <label id="modeRow">Web address<select id="f-mode" name="domainMode"><option value="none">Not sure yet</option><option value="buy">Get me a new one</option><option value="existing">I already have one</option></select></label>
+        <label id="domainRow" hidden>Which web address?<input id="f-domain" name="domain" placeholder="yourshop.com" maxlength="253" autocapitalize="none" spellcheck="false"></label>
+        <label>Referral code, if someone sent you<input id="f-referral" name="referralCode" maxlength="24" pattern="\s*[Dd][Dd][Ee][Ii]-[0-9A-Fa-f]{8}\s*" title="It looks like DDEI-1A2B3C4D" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-describedby="referralNote"><span id="referralNote" class="hint">If you pay for a shop or page, we tell the DDEI affiliate programme the amount so this person can earn commission. You pay the same price.</span></label>
+        <label class="check"><input id="f-consent" name="consent" type="checkbox" required><span>HostRx may keep these details to prepare my request.</span></label>
+        <button class="btn" type="submit">Send request</button>
+        <p id="orderStatus" class="status" role="status"></p>
+      </form>
+      <aside aria-label="Your price"><h3>Your price so far</h3><div id="quote" aria-live="polite"><p>Choose what you want to see the price.</p></div></aside>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="track">
+  <div class="inner">
+    <p class="eyebrow">Track</p>
+    <h2>Track your request</h2>
+    <p class="intro">Use the request number and private key you got after sending your request. Do not share the key.</p>
+    <form id="tracking" class="tracker">
+      <label>Request number<input id="t-id" name="id" required autocomplete="off"></label>
+      <label>Private key<input id="t-token" name="token" required autocomplete="off" type="password"></label>
+      <button class="btn">Check request</button>
     </form>
-    <aside aria-label="Your price"><h3>Your price so far</h3><div id="quote" aria-live="polite"><p>Choose what you want to see the price.</p></div></aside>
+    <button class="btn line" type="button" id="copyKeys" hidden>Copy number and key</button>
+    <div id="trackingResult" class="status" role="status"></div>
+    <div id="payment" hidden>
+      <label class="check"><input id="accept" type="checkbox"><span>I agree to the price above.</span></label>
+      <div class="actions"><button class="btn" id="pay" type="button">Pay with Paystack</button><button class="btn line" id="verify" type="button">I have paid, check now</button></div>
+    </div>
   </div>
 </section>
 
-<section class="band" id="track">
-  <h2>Track your request</h2>
-  <p class="intro">Use the request number and private key you got after sending your request. Do not share the key.</p>
-  <form id="tracking" class="tracker">
-    <label>Request number<input id="t-id" name="id" required autocomplete="off"></label>
-    <label>Private key<input id="t-token" name="token" required autocomplete="off" type="password"></label>
-    <button class="btn">Check request</button>
-  </form>
-  <button class="btn line" type="button" id="copyKeys" hidden>Copy number and key</button>
-  <div id="trackingResult" class="status" role="status"></div>
-  <div id="payment" hidden>
-    <label class="check"><input id="accept" type="checkbox"><span>I agree to the price above.</span></label>
-    <div class="actions"><button class="btn" id="pay" type="button">Pay with Paystack</button><button class="btn line" id="verify" type="button">I have paid, check now</button></div>
-  </div>
-</section>
 </main>
-<footer class="band">
-  <p><b>HostRx</b>, a service of <a href="https://www.mabrigkorie.org/">MABRIG Technologies</a>, Nsukka, Enugu State</p>
-  <p><a href="https://wa.me/2347065342818">WhatsApp 0706 534 2818</a> <a href="mailto:mabrig@mabrigkorie.org">Email and privacy requests</a> <a href="https://ddei.online/affiliates">Earn by referring shops</a></p>
+
+<footer>
+  <div class="inner">
+    <div>
+      <p class="logo"><span class="mark" aria-hidden="true"></span>HostRx</p>
+      <p class="fine">A service of <a href="https://www.mabrigkorie.org/">MABRIG Technologies</a>, Nsukka, Enugu State.</p>
+    </div>
+    <p class="flinks">
+      <a href="https://wa.me/2347065342818">WhatsApp 0706 534 2818</a>
+      <a href="mailto:mabrig@mabrigkorie.org">Email and privacy requests</a>
+      <a href="https://ddei.online/affiliates">Earn by referring shops</a>
+    </p>
+  </div>
 </footer>
 </body>
 </html>
