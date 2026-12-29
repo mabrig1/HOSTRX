@@ -113,6 +113,12 @@ if (referral) {
     link.searchParams.set("text", `Referral code ${referral}. ${link.searchParams.get("text")}`);
     a.href = link.href;
   });
+  // DDEI courses earn the same affiliate commission, so take the code along.
+  document.querySelectorAll('a[href^="https://ddei.online/"]').forEach(a => {
+    const link = new URL(a.href);
+    link.searchParams.set("ref", referral);
+    a.href = link.href;
+  });
 }
 $("f-referral").onchange = e => { e.target.value = e.target.value.trim().toUpperCase(); };
 
