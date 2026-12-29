@@ -150,6 +150,8 @@ async function refreshPrice() {
   if (isPage && form.elements.domainMode.value === "buy") form.elements.domainMode.value = "none";
   $("hostingRow").hidden = v.build === "store" || isPage;
   $("slugRow").hidden = !isPage;
+  $("marketRow").hidden = !isPage;
+  $("slugPrefix").textContent = form.elements.market.value + "/";
   $("modeRow").hidden = isPage;
   $("domainRow").hidden = isPage || form.elements.domainMode.value === "none";
   form.elements.domain.required = !isPage && form.elements.domainMode.value !== "none";
@@ -160,7 +162,7 @@ async function refreshPrice() {
 }
 const matching = { store: "business", page: "page", app: "custom" };
 form.elements.build.addEventListener("change", e => { if (matching[e.target.value]) form.elements.hosting.value = matching[e.target.value]; });
-for (const n of ["build", "hosting", "domainMode"]) form.elements[n].addEventListener("change", refreshPrice);
+for (const n of ["build", "hosting", "domainMode", "market"]) form.elements[n].addEventListener("change", refreshPrice);
 document.querySelectorAll("[data-build]").forEach(b => b.onclick = () => {
   form.elements.build.value = b.dataset.build; form.elements.hosting.value = b.dataset.hosting;
   refreshPrice(); $("request").scrollIntoView(); form.elements.name.focus({ preventScroll: true });
@@ -182,8 +184,8 @@ form.onsubmit = e => {
     return;
   }
   run(e.submitter, $("orderStatus"), async () => {
-    const { phone, slug: pageName, ...v } = choices();
-    const wanted = isPage ? `Page name: hostrx.online/${pageName}\n` : "";
+    const { phone, slug: pageName, market, ...v } = choices();
+    const wanted = isPage ? `Page name: ${market}/${pageName}\n` : "";
     const x = await api("orders", {
       ...v,
       domainMode: isPage ? "none" : v.domainMode,
