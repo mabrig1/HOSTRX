@@ -119,19 +119,38 @@ for (const mode of ["live", "test"]) test(`a ${mode} Paystack payment ${mode ===
   assert.equal(sales.length, mode === "live" ? 1 : 0);
 });
 
-test("a shop costs 150,000 NGN with its web address, and other web addresses earn no commission", async t => {
-  const calls = answers(t, [200, { result: "credited" }]);
-  const { app, post } = setup();
+test("a shop costs 150,000 NGN to set up with its web address, and renews at 100,000 NGN", async () => {
+  const { post } = setup();
   const quote = async x => (await post("quote", { hosting: "business", build: "store", domainMode: "none", ...x }));
   for (const x of [{}, { domainMode: "buy", domain: "adashop.com" }]) {
     const { body } = await quote(x);
     assert.equal(body.knownSubtotal, 150000);
+    assert.equal(body.renewal, 100000);
     assert.ok(body.lines.every(l => l.ngn !== null));
   }
   assert.equal((await quote({ hosting: "none" })).status, 400);
-  const { body: site } = await post("orders", order({ hosting: "starter", build: "website" }));
-  await post("admin/approve", { id: site.id, hosting: 15000, setup: 25000, domain: 20000 }, true);
-  assert.equal((await post("admin/transfer", { id: site.id, amount: 60000, bankReference: "T" }, true)).status, 200);
+});
+
+test("a page on hostrx.online is 25,000 NGN a year and buys no web address", async t => {
+  const calls = answers(t, [200, { result: "credited" }]);
+  const { app, post } = setup();
+  const { body: page } = await post("quote", { hosting: "page", build: "page", domainMode: "none" });
+  assert.equal(page.knownSubtotal, 25000);
+  assert.equal(page.renewal, 25000);
+  assert.equal((await post("quote", { hosting: "page", build: "page", domainMode: "buy", domain: "adashop.com" })).status, 400);
+  const { body: shop } = await post("orders", order({ hosting: "page", build: "page", domainMode: "none", domain: "" }));
+  await post("admin/approve", { id: shop.id, hosting: 25000, setup: 0, domain: 0 }, true);
+  assert.equal((await post("admin/transfer", { id: shop.id, amount: 25000, bankReference: "T" }, true)).status, 200);
   await app.alarm();
-  assert.deepEqual([calls[0].body.product, calls[0].body.amountNGN], ["HostRx website", 40000]);
+  assert.deepEqual([calls[0].body.product, calls[0].body.amountNGN], ["HostRx page", 25000]);
+});
+
+test("a web address bought for anything but a shop earns no commission", async t => {
+  const calls = answers(t, [200, { result: "credited" }]);
+  const { app, post } = setup();
+  const { body: big } = await post("orders", order({ hosting: "custom", build: "app" }));
+  await post("admin/approve", { id: big.id, hosting: 50000, setup: 200000, domain: 20000 }, true);
+  assert.equal((await post("admin/transfer", { id: big.id, amount: 270000, bankReference: "T" }, true)).status, 200);
+  await app.alarm();
+  assert.deepEqual([calls[0].body.product, calls[0].body.amountNGN], ["HostRx custom project", 250000]);
 });
